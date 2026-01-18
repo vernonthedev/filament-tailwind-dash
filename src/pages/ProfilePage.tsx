@@ -7,7 +7,7 @@ export const ProfilePage: React.FC = () => {
   const [profileData, setProfileData] = useState({
     name: 'John Admin',
     email: 'jane.doe@example.com',
-    bio: 'Administrator of the Filament dashboard',
+    bio: 'Administrator of the DevNova dashboard',
     avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=cartoon-profile',
   });
 

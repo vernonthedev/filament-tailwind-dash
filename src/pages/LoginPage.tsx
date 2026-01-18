@@ -26,7 +26,7 @@ export const LoginPage: React.FC = () => {
             <span className="text-xl font-bold text-white">F</span>
           </div>
           <h2 className="mt-6 text-3xl font-bold text-gray-900 dark:text-white">
-            Sign in to Filament
+            Sign in to DevNova
           </h2>
           <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
             Enter your credentials to access your account

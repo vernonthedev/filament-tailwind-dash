@@ -15,7 +15,7 @@ export const SignUpTemplatePage: React.FC = () => {
             Create your account
           </h2>
           <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-            Join Filament and start managing your application
+            Join DevNova and start managing your application
           </p>
         </div>
 

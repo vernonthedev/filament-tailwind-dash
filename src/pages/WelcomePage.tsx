@@ -19,7 +19,8 @@ import {
   Chart,
   Table,
   Grid,
-  Section
+  Section,
+  Logo
 } from '../components';
 
 export const WelcomePage: React.FC = () => {
@@ -62,15 +63,10 @@ export const WelcomePage: React.FC = () => {
       {/* Hero Section */}
       <div className="text-center py-12">
         <div className="flex justify-center mb-6">
-          <div className="relative">
-            <div className="absolute inset-0 bg-gradient-to-r from-primary-400 to-primary-600 rounded-full blur-xl opacity-30"></div>
-            <div className="relative bg-gradient-to-r from-primary-500 to-primary-600 p-6 rounded-full">
-              <SparklesIcon className="h-16 w-16 text-white" />
-            </div>
-          </div>
+          <Logo size="xl" showText={false} />
         </div>
         <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
-          Welcome to Filament Dashboard
+          Welcome to DevNova Dashboard
         </h1>
         <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto mb-8">
           A powerful admin panel built with modern web technologies. Manage your application data,

@@ -25,7 +25,7 @@ import {
   SparklesIcon as WelcomeIcon,
   BookOpenIcon,
 } from '@heroicons/react/24/outline';
-import { Badge } from '../components/ui/Badge';
+import { Badge, Logo } from '../components';
 
 const navItems = [
   { label: 'Welcome', icon: WelcomeIcon, path: '/welcome', badge: null, children: null },
@@ -95,14 +95,11 @@ export const Sidebar: React.FC = () => {
       {/* Brand */}
       <div className={`flex h-16 items-center border-b border-gray-200 px-4 dark:border-gray-700 ${isCollapsed ? 'justify-center' : ''}`}>
         <div className={`flex items-center gap-3 ${isCollapsed ? 'gap-0' : ''}`}>
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-500 text-lg font-bold text-white">
-            F
-          </div>
-          {!isCollapsed && (
-            <span className="text-lg font-semibold tracking-tight text-gray-900 dark:text-white">
-              Filament
-            </span>
-          )}
+          <Logo
+            size="md"
+            showText={!isCollapsed}
+            className={isCollapsed ? 'justify-center' : ''}
+          />
         </div>
         <button
           onClick={() => setIsCollapsed(!isCollapsed)}

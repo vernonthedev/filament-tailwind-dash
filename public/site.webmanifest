@@ -1,0 +1,21 @@
+{
+    "name": "DevNova Admin Dashboard",
+    "short_name": "DevNova",
+    "description": "A modern admin dashboard for managing applications",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#3b82f6",
+    "icons": [
+        {
+            "src": "/assets/logos/devnova.png",
+            "sizes": "32x32",
+            "type": "image/png"
+        },
+        {
+            "src": "/assets/logos/devnova.png",
+            "sizes": "16x16",
+            "type": "image/png"
+        }
+    ]
+}

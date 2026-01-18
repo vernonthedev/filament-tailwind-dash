@@ -42,9 +42,9 @@ export const DocumentationPage: React.FC = () => {
       content: (
         <div className="space-y-4">
           <div>
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">Welcome to Filament Dashboard</h3>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">Welcome to DevNova Dashboard</h3>
             <p className="text-gray-600 dark:text-gray-300">
-              Filament is a modern admin panel built with React, TypeScript, and Tailwind CSS.
+              DevNova is a modern admin panel built with React, TypeScript, and Tailwind CSS.
               This documentation will help you understand how to use all the features available in your dashboard.
             </p>
           </div>
@@ -310,7 +310,7 @@ export const DocumentationPage: React.FC = () => {
           Documentation
         </h1>
         <p className="mt-2 text-gray-600 dark:text-gray-300">
-          Complete guide to using the Filament Dashboard
+          Complete guide to using the DevNova Dashboard
         </p>
       </header>
 

@@ -7,7 +7,7 @@
 
 ```
 
-# DevNova
+# DevNova Dashboard
 
 A modern, responsive admin dashboard built with React, TypeScript, and Tailwind CSS. Features a clean, professional design with comprehensive admin functionality.
 
@@ -28,6 +28,7 @@ A modern, responsive admin dashboard built with React, TypeScript, and Tailwind 
 - **Icons**: Heroicons and Lucide React
 - **Charts**: Recharts for data visualization
 - **Routing**: React Router v6
+- **Branding**: Custom DevNova logos with theme-aware switching
 - **Build Tool**: Vite
 - **Package Manager**: pnpm
 
@@ -63,18 +64,30 @@ A modern, responsive admin dashboard built with React, TypeScript, and Tailwind 
 
 ```
 src/
-├── components/          # Reusable UI components
-│   ├── ui/             # Basic UI components (Button, Modal, etc.)
-│   ├── forms/          # Form components
-│   ├── layout/         # Layout components
-│   └── charts/         # Chart components
-├── pages/              # Page components
-├── ui/                 # Legacy UI components (being refactored)
-├── utils/              # Utility functions
-├── layout/             # Layout components
-├── theme/              # Theme configuration
+├── assets/
+│   └── logos/          # Brand logos (devnova.png, devnova-light.png, devnova-dark.png)
+├── components/         # Reusable UI components
+│   ├── ui/            # Basic UI components (Button, Modal, Logo, etc.)
+│   ├── forms/         # Form components
+│   ├── layout/        # Layout components
+│   └── charts/        # Chart components
+├── pages/             # Page components
+├── ui/                # Legacy UI components (being refactored)
+├── utils/             # Utility functions
+├── layout/            # Layout components
+├── theme/             # Theme configuration
 └── types/              # TypeScript type definitions
 ```
+
+## Branding & Assets
+
+The dashboard uses custom DevNova branding with theme-aware logos:
+
+- **Main Logo**: `src/assets/logos/devnova.png` - Primary brand logo
+- **Light Theme**: `src/assets/logos/devnova-light.png` - Optimized for light backgrounds
+- **Dark Theme**: `src/assets/logos/devnova-dark.png` - Optimized for dark backgrounds
+
+The `Logo` component automatically switches between light and dark theme logos based on the current theme.
 
 ## Component Architecture
 

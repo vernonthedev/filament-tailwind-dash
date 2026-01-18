@@ -1,6 +1,7 @@
 {
-  "name": "filament-like-admin-dashboard",
+  "name": "devnova-admin-dashboard",
   "version": "0.0.1",
+  "description": "DevNova Admin Dashboard - A modern, responsive admin panel built with React, TypeScript, and Tailwind CSS",
   "private": true,
   "scripts": {
     "dev": "vite",
