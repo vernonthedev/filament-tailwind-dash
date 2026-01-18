@@ -89,8 +89,8 @@ export const AnalyticsPage: React.FC = () => {
         <CardHeader title="Recent Activity" description="Latest user interactions and events" />
         <CardBody className="p-0">
           <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700">
-            <table className="w-full text-base text-left">
-              <thead className="bg-gray-50 text-base font-medium text-gray-900 dark:bg-gray-800 dark:text-gray-100">
+             <table className="w-full text-base text-left border-collapse">
+               <thead className="bg-gray-50 text-sm font-medium normal-case text-gray-900 border-b border-gray-300 dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700">
                 <tr>
                   <th className="px-6 py-4">Event</th>
                   <th className="px-6 py-4">User</th>

@@ -11,6 +11,12 @@ import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { ComponentsPage } from './pages/ComponentsPage';
+import { LogsPage } from './pages/LogsPage';
+import { SignInTemplatePage } from './pages/SignInTemplatePage';
+import { SignUpTemplatePage } from './pages/SignUpTemplatePage';
+import { ForgotPasswordTemplatePage } from './pages/ForgotPasswordTemplatePage';
+import { Error404TemplatePage } from './pages/Error404TemplatePage';
 import { AdminLayout } from './layout/AdminLayout';
 
 export const AppRoutes = () => {
@@ -33,6 +39,12 @@ export const AppRoutes = () => {
         { path: 'settings', element: <SettingsPage /> },
         { path: 'reports', element: <ReportsPage /> },
         { path: 'analytics', element: <AnalyticsPage /> },
+        { path: 'components', element: <ComponentsPage /> },
+        { path: 'logs', element: <LogsPage /> },
+        { path: 'signin-template', element: <SignInTemplatePage /> },
+        { path: 'signup-template', element: <SignUpTemplatePage /> },
+        { path: 'forgot-password-template', element: <ForgotPasswordTemplatePage /> },
+        { path: '404-template', element: <Error404TemplatePage /> },
       ],
     },
 

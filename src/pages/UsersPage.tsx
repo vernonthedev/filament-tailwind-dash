@@ -69,30 +69,34 @@ export const UsersPage: React.FC = () => {
               </div>
               <div className="flex items-center gap-2">
                 <div className="relative">
-                  <select className="block w-full appearance-none rounded-lg border border-gray-300 bg-white py-2 pl-3 pr-10 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white">
+                  <select className="block w-full appearance-none bg-transparent rounded-lg border border-gray-300 bg-white py-2 pl-3 pr-10 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white [&::-webkit-appearance]:none [&::-moz-appearance]:none">
                     <option>All Roles</option>
                     <option>Admin</option>
                     <option>Editor</option>
                     <option>User</option>
                   </select>
-                  <ChevronDownIcon className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400 dark:text-gray-500" />
+                  <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
+                    <ChevronDownIcon className="h-4 w-4 text-gray-400 dark:text-gray-500" />
+                  </div>
                 </div>
                 <div className="relative">
-                  <select className="block w-full appearance-none rounded-lg border border-gray-300 bg-white py-2 pl-3 pr-10 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white">
+                  <select className="block w-full appearance-none bg-transparent rounded-lg border border-gray-300 bg-white py-2 pl-3 pr-10 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white [&::-webkit-appearance]:none [&::-moz-appearance]:none">
                     <option>All Status</option>
                     <option>Active</option>
                     <option>Inactive</option>
                     <option>Invited</option>
                   </select>
-                  <ChevronDownIcon className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400 dark:text-gray-500" />
+                  <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
+                    <ChevronDownIcon className="h-4 w-4 text-gray-400 dark:text-gray-500" />
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-base text-left">
-              <thead className="bg-gray-50 text-base font-medium text-gray-900 dark:bg-gray-800 dark:text-gray-100">
+             <table className="w-full text-base text-left border-collapse">
+               <thead className="bg-gray-50 text-sm font-medium normal-case text-gray-900 border-b border-gray-300 dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700">
                 <tr>
                   <th className="px-6 py-4">Name</th>
                   <th className="px-6 py-4">Email</th>
