@@ -169,8 +169,8 @@ export const Topbar: React.FC = () => {
             >
               <img
                 className="h-10 w-10 rounded-full"
-                src="https://i.pravatar.cc/48?u=jane-doe"
-                alt="Jane Doe"
+                src="https://api.dicebear.com/7.x/avataaars/svg?seed=cartoon-admin"
+                alt="John Admin"
               />
             </button>
 
@@ -179,8 +179,8 @@ export const Topbar: React.FC = () => {
               <div className="absolute right-0 mt-2 w-56 rounded-lg bg-white shadow-lg ring-1 ring-black ring-opacity-5 dark:bg-gray-800 dark:ring-gray-700">
                 <div className="py-1">
                   <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
-                    <p className="text-sm font-medium text-gray-900 dark:text-white">Jane Doe</p>
-                    <p className="text-sm text-gray-500 dark:text-gray-400">jane.doe@example.com</p>
+                    <p className="text-sm font-medium text-gray-900 dark:text-white">John Admin</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">john.admin@example.com</p>
                   </div>
 
                   <Link

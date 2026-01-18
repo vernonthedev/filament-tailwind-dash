@@ -5,10 +5,10 @@ import { UserIcon, EnvelopeIcon, KeyIcon, BellIcon } from '@heroicons/react/24/o
 export const ProfilePage: React.FC = () => {
   const [activeTab, setActiveTab] = useState('profile');
   const [profileData, setProfileData] = useState({
-    name: 'Jane Doe',
+    name: 'John Admin',
     email: 'jane.doe@example.com',
     bio: 'Administrator of the Filament dashboard',
-    avatar: 'https://i.pravatar.cc/150?u=jane-doe',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=cartoon-profile',
   });
 
   const [passwordData, setPasswordData] = useState({

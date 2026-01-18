@@ -22,9 +22,13 @@ import {
   TableCellsIcon,
   ShieldCheckIcon,
   AdjustmentsHorizontalIcon,
+  SparklesIcon as WelcomeIcon,
+  BookOpenIcon,
 } from '@heroicons/react/24/outline';
 
 const navItems = [
+  { label: 'Welcome', icon: WelcomeIcon, path: '/welcome', badge: null, children: null },
+  { label: 'Documentation', icon: BookOpenIcon, path: '/docs', badge: null, children: null },
   { label: 'Dashboard', icon: HomeIcon, path: '/', badge: null, children: null },
   {
     label: 'Users',
@@ -84,7 +88,7 @@ export const Sidebar: React.FC = () => {
         border-r border-gray-200 bg-white
         dark:border-gray-700 dark:bg-gray-800
         md:flex md:flex-col transition-all duration-300 ease-in-out overflow-visible
-        ${isCollapsed ? 'md:w-16' : 'md:w-64'}
+        ${isCollapsed ? 'md:w-20' : 'md:w-80'}
       `}
     >
       {/* Brand */}
@@ -220,13 +224,13 @@ export const Sidebar: React.FC = () => {
         <div className={`flex items-center ${isCollapsed ? 'flex-col gap-2' : 'gap-3'}`}>
           <img
             className="h-9 w-9 rounded-full"
-            src="https://i.pravatar.cc/48?u=jane-doe"
-            alt="Jane Doe"
+            src="https://api.dicebear.com/7.x/avataaars/svg?seed=cartoon-admin"
+            alt="John Admin"
           />
           {!isCollapsed && (
             <div className="flex flex-col">
               <p className="font-semibold text-gray-900 dark:text-white">
-                Jane Doe
+                John Admin
               </p>
               <p className="text-xs text-gray-500 dark:text-gray-400">
                 Administrator

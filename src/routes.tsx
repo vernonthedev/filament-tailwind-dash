@@ -14,6 +14,8 @@ import { NotFoundPage } from './pages/NotFoundPage';
 import { ComponentsPage } from './pages/ComponentsPage';
 import { LogsPage } from './pages/LogsPage';
 import { NotificationsPage } from './pages/NotificationsPage';
+import { WelcomePage } from './pages/WelcomePage';
+import { DocumentationPage } from './pages/DocumentationPage';
 import { SignInTemplatePage } from './pages/SignInTemplatePage';
 import { SignUpTemplatePage } from './pages/SignUpTemplatePage';
 import { ForgotPasswordTemplatePage } from './pages/ForgotPasswordTemplatePage';
@@ -43,6 +45,8 @@ export const AppRoutes = () => {
         { path: 'components', element: <ComponentsPage /> },
         { path: 'logs', element: <LogsPage /> },
         { path: 'notifications', element: <NotificationsPage /> },
+        { path: 'welcome', element: <WelcomePage /> },
+        { path: 'docs', element: <DocumentationPage /> },
         { path: 'signin-template', element: <SignInTemplatePage /> },
         { path: 'signup-template', element: <SignUpTemplatePage /> },
         { path: 'forgot-password-template', element: <ForgotPasswordTemplatePage /> },
