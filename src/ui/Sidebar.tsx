@@ -14,6 +14,7 @@ import {
   ArrowRightOnRectangleIcon,
   UserPlusIcon,
   ExclamationTriangleIcon,
+  BellIcon,
 } from '@heroicons/react/24/outline';
 
 const navItems = [
@@ -23,6 +24,7 @@ const navItems = [
   { label: 'Analytics', icon: ChartBarSquareIcon, path: '/analytics' },
   { label: 'Components', icon: CubeIcon, path: '/components' },
   { label: 'Logs', icon: DocumentTextIcon, path: '/logs' },
+  { label: 'Notifications', icon: BellIcon, path: '/notifications' },
   { label: 'Sign In Template', icon: ArrowRightOnRectangleIcon, path: '/signin-template' },
   { label: 'Sign Up Template', icon: UserPlusIcon, path: '/signup-template' },
   { label: 'Forgot Password Template', icon: LockClosedIcon, path: '/forgot-password-template' },

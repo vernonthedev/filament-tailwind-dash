@@ -15,12 +15,24 @@ import { useTheme } from '../theme/ThemeProvider';
 export const Topbar: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
   const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
+  const profileDropdownRef = useRef<HTMLDivElement>(null);
+  const notificationsDropdownRef = useRef<HTMLDivElement>(null);
+
+  const notifications = [
+    { id: 1, title: 'New user registered', message: 'Alice Johnson has joined the platform', time: '2 minutes ago', unread: true },
+    { id: 2, title: 'System update', message: 'Scheduled maintenance completed', time: '1 hour ago', unread: true },
+    { id: 3, title: 'Payment received', message: '$299.00 payment from John Doe', time: '3 hours ago', unread: false },
+    { id: 4, title: 'Security alert', message: 'Failed login attempts detected', time: '1 day ago', unread: false },
+  ];
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      if (profileDropdownRef.current && !profileDropdownRef.current.contains(event.target as Node)) {
         setIsProfileDropdownOpen(false);
+      }
+      if (notificationsDropdownRef.current && !notificationsDropdownRef.current.contains(event.target as Node)) {
+        setIsNotificationsOpen(false);
       }
     };
 
@@ -81,19 +93,71 @@ export const Topbar: React.FC = () => {
           </button>
 
           {/* Notifications */}
-          <button
-            className="
-              inline-flex h-10 w-10 items-center justify-center
-              rounded-lg text-gray-500
-              hover:bg-gray-100 hover:text-gray-900
-              dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white
-            "
-          >
-            <BellIcon className="h-6 w-6" />
-          </button>
+          <div className="relative" ref={notificationsDropdownRef}>
+            <button
+              onClick={() => setIsNotificationsOpen(!isNotificationsOpen)}
+              className="
+                inline-flex h-10 w-10 items-center justify-center
+                rounded-lg text-gray-500
+                hover:bg-gray-100 hover:text-gray-900
+                dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white
+                relative
+              "
+            >
+              <BellIcon className="h-6 w-6" />
+              {notifications.filter(n => n.unread).length > 0 && (
+                <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-red-500 text-xs text-white flex items-center justify-center">
+                  {notifications.filter(n => n.unread).length}
+                </span>
+              )}
+            </button>
+
+            {/* Notifications Dropdown */}
+            {isNotificationsOpen && (
+              <div className="absolute right-0 mt-2 w-80 rounded-lg bg-white shadow-lg ring-1 ring-black ring-opacity-5 dark:bg-gray-800 dark:ring-gray-700">
+                <div className="py-2">
+                  <div className="px-4 py-2 border-b border-gray-200 dark:border-gray-700">
+                    <h3 className="text-sm font-medium text-gray-900 dark:text-white">Notifications</h3>
+                  </div>
+                  <div className="max-h-96 overflow-y-auto">
+                    {notifications.map((notification) => (
+                      <div
+                        key={notification.id}
+                        className={`px-4 py-3 border-b border-gray-100 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/50 cursor-pointer ${
+                          notification.unread ? 'bg-blue-50 dark:bg-blue-900/20' : ''
+                        }`}
+                      >
+                        <div className="flex items-start justify-between">
+                          <div className="flex-1">
+                            <p className="text-sm font-medium text-gray-900 dark:text-white">
+                              {notification.title}
+                            </p>
+                            <p className="text-sm text-gray-600 dark:text-gray-300">
+                              {notification.message}
+                            </p>
+                            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                              {notification.time}
+                            </p>
+                          </div>
+                          {notification.unread && (
+                            <div className="h-2 w-2 bg-blue-500 rounded-full mt-2"></div>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="px-4 py-2 border-t border-gray-200 dark:border-gray-700">
+                    <button className="text-sm text-primary-600 hover:text-primary-500 dark:text-primary-400">
+                      View all notifications
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
 
           {/* User */}
-          <div className="relative" ref={dropdownRef}>
+          <div className="relative" ref={profileDropdownRef}>
             <button
               onClick={() => setIsProfileDropdownOpen(!isProfileDropdownOpen)}
               className="
