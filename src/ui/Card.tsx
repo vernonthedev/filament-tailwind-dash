@@ -9,9 +9,8 @@ export const Card: React.FC<CardProps> = ({ children, className = '' }) => {
   return (
     <div
       className={`
-        rounded-lg border border-border/70 bg-surface
-        shadow-soft
-        dark:border-border-dark/70 dark:bg-surface-dark
+        rounded-xl bg-white shadow-sm ring-1 ring-gray-950/5
+        dark:bg-gray-800 dark:ring-white/10
         ${className}
       `}
     >
@@ -28,15 +27,15 @@ export const CardHeader: React.FC<{ title?: string; description?: string; action
   if (!title && !description && !actions) return null;
 
   return (
-    <div className="flex items-start justify-between gap-3 border-b border-border/70 px-4 py-3 text-sm dark:border-border-dark/70">
-      <div className="space-y-0.5">
+    <div className="flex items-start justify-between gap-4 px-4 py-5 sm:px-6">
+      <div className="space-y-1">
         {title && (
-          <h3 className="text-[0.9rem] font-semibold text-slate-900 dark:text-slate-100">
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
             {title}
           </h3>
         )}
         {description && (
-          <p className="text-[0.78rem] text-muted dark:text-muted-dark">
+          <p className="text-sm text-gray-500 dark:text-gray-400">
             {description}
           </p>
         )}
@@ -51,7 +50,7 @@ export const CardBody: React.FC<{ children: React.ReactNode; className?: string 
   className = '',
 }) => {
   return (
-    <div className={`px-4 py-3 text-[0.84rem] text-slate-700 dark:text-slate-200 ${className}`}>
+    <div className={`px-4 py-5 sm:px-6 ${className}`}>
       {children}
     </div>
   );

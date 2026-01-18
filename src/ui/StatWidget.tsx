@@ -15,23 +15,23 @@ export const StatWidget: React.FC<StatWidgetProps> = ({
   trend,
 }) => {
   return (
-    <Card className="h-full">
-      <CardBody className="flex flex-col gap-2">
-        <span className="text-[0.7rem] font-medium uppercase tracking-[0.13em] text-muted dark:text-muted-dark">
-          {label}
-        </span>
-        <div className="flex items-end justify-between gap-2">
-          <span className="text-xl font-semibold tracking-tight text-slate-900 dark:text-slate-50">
-            {value}
+    <Card>
+      <CardBody>
+        <div className="flex items-center justify-between">
+          <span className="text-sm font-medium text-gray-500 dark:text-gray-400">
+            {label}
           </span>
           {trend && (
-            <span className="text-[0.75rem] font-medium text-emerald-600 dark:text-emerald-400">
+            <span className="text-sm font-medium text-success-600 dark:text-success-400">
               {trend}
             </span>
           )}
         </div>
+        <div className="mt-2 text-3xl font-semibold text-gray-900 dark:text-white">
+          {value}
+        </div>
         {description && (
-          <p className="text-[0.78rem] text-muted dark:text-muted-dark">
+          <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
             {description}
           </p>
         )}

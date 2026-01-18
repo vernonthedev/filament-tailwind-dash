@@ -1,11 +1,11 @@
 import React from 'react';
 import { ThemeProvider } from './theme/ThemeProvider';
-import { DashboardPage } from './pages/DashboardPage';
+import { AppRoutes } from './routes';
 
 export const App: React.FC = () => {
   return (
     <ThemeProvider>
-      <DashboardPage />
+      <AppRoutes />
     </ThemeProvider>
   );
 };

@@ -1,31 +1,18 @@
 import React from 'react';
-import { AdminLayout } from '../layout/AdminLayout';
 import { StatWidget } from '../ui/StatWidget';
 import { Card, CardBody, CardHeader } from '../ui/Card';
 
 export const DashboardPage: React.FC = () => {
   return (
-    <AdminLayout>
-      {/* Page header (Filament-like) */}
-      <div className="space-y-1">
-        <p className="text-[0.76rem] font-semibold uppercase tracking-[0.13em] text-muted dark:text-muted-dark">
+    <>
+      <header className="mb-6">
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
           Dashboard
-        </p>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h1 className="text-lg font-semibold text-slate-900 dark:text-slate-50">
-            Overview
-          </h1>
-          <button className="inline-flex items-center rounded-md border border-border/80 bg-surface px-3 py-1.5 text-[0.8rem] font-medium text-slate-700 shadow-sm hover:bg-slate-100 dark:border-border-dark/80 dark:bg-surface-dark dark:text-slate-100 dark:hover:bg-slate-900/80">
-            Export
-          </button>
-        </div>
-        <p className="text-[0.8rem] text-muted dark:text-muted-dark">
-          A snapshot of your application&apos;s key metrics.
-        </p>
-      </div>
+        </h1>
+      </header>
 
       {/* Stats */}
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         <StatWidget
           label="Users"
           value="1,234"
@@ -52,31 +39,26 @@ export const DashboardPage: React.FC = () => {
       </div>
 
       {/* Content row */}
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="mt-6">
         {/* Recent users table */}
-        <Card className="lg:col-span-2">
+        <Card>
           <CardHeader
             title="Recent users"
             description="Latest user registrations."
-            actions={
-              <button className="inline-flex h-8 items-center rounded-md border border-border/80 bg-surface px-3 text-[0.78rem] font-medium text-slate-700 shadow-sm hover:bg-slate-100 dark:border-border-dark/80 dark:bg-surface-dark dark:text-slate-100 dark:hover:bg-slate-900/80">
-                View all
-              </button>
-            }
           />
           <CardBody className="p-0">
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-border/70 text-[0.8rem] dark:divide-border-dark/70">
-                <thead className="bg-slate-50 text-[0.7rem] uppercase tracking-[0.12em] text-muted dark:bg-slate-900/60 dark:text-muted-dark">
+              <table className="min-w-full text-sm">
+                <thead className="bg-gray-50 text-xs uppercase text-gray-500 dark:bg-gray-700/50 dark:text-gray-400">
                   <tr>
-                    <th className="px-4 py-2 text-left font-semibold">Name</th>
-                    <th className="px-4 py-2 text-left font-semibold">Email</th>
-                    <th className="px-4 py-2 text-left font-semibold">Role</th>
-                    <th className="px-4 py-2 text-left font-semibold">Registered</th>
-                    <th className="px-4 py-2 text-right font-semibold">Status</th>
+                    <th className="px-6 py-3 text-left font-medium">Name</th>
+                    <th className="px-6 py-3 text-left font-medium">Email</th>
+                    <th className="px-6 py-3 text-left font-medium">Role</th>
+                    <th className="px-6 py-3 text-left font-medium">Registered</th>
+                    <th className="px-6 py-3 text-right font-medium">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border/60 bg-surface dark:divide-border-dark/60 dark:bg-surface-dark">
+                <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
                   {[
                     {
                       name: 'Alice Johnson',
@@ -100,27 +82,26 @@ export const DashboardPage: React.FC = () => {
                       status: 'Invited',
                     },
                   ].map((user) => (
-                    <tr key={user.email}>
-                      <td className="whitespace-nowrap px-4 py-2 text-slate-900 dark:text-slate-50">
+                    <tr key={user.email} className="hover:bg-gray-50 dark:hover:bg-gray-700/50">
+                      <td className="whitespace-nowrap px-6 py-4 font-medium text-gray-900 dark:text-white">
                         {user.name}
                       </td>
-                      <td className="whitespace-nowrap px-4 py-2 text-slate-700 dark:text-slate-200">
+                      <td className="whitespace-nowrap px-6 py-4 text-gray-500 dark:text-gray-400">
                         {user.email}
                       </td>
-                      <td className="whitespace-nowrap px-4 py-2 text-[0.78rem] text-muted dark:text-muted-dark">
+                      <td className="whitespace-nowrap px-6 py-4 text-gray-500 dark:text-gray-400">
                         {user.role}
                       </td>
-                      <td className="whitespace-nowrap px-4 py-2 text-[0.78rem] text-muted dark:text-muted-dark">
+                      <td className="whitespace-nowrap px-6 py-4 text-gray-500 dark:text-gray-400">
                         {user.date}
                       </td>
-                      <td className="whitespace-nowrap px-4 py-2 text-right">
+                      <td className="whitespace-nowrap px-6 py-4 text-right">
                         <span
-                          className={[
-                            'inline-flex items-center rounded-full px-2.5 py-0.5 text-[0.7rem] font-medium',
+                          className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${
                             user.status === 'Active'
-                              ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-200'
-                              : 'bg-amber-50 text-amber-700 dark:bg-amber-900/40 dark:text-amber-200',
-                          ].join(' ')}
+                              ? 'bg-success-100 text-success-800 dark:bg-success-900/50 dark:text-success-400'
+                              : 'bg-warning-100 text-warning-800 dark:bg-warning-900/50 dark:text-warning-400'
+                          }`}
                         >
                           {user.status}
                         </span>
@@ -132,52 +113,7 @@ export const DashboardPage: React.FC = () => {
             </div>
           </CardBody>
         </Card>
-
-        {/* Recent activity */}
-        <Card>
-          <CardHeader
-            title="Recent activity"
-            description="Latest changes in your application."
-          />
-          <CardBody className="space-y-3">
-            <ul className="space-y-3 text-[0.78rem]">
-              <li className="flex gap-3">
-                <span className="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                <div>
-                  <p className="font-medium text-slate-900 dark:text-slate-50">
-                    User &quot;alice@example.com&quot; verified email.
-                  </p>
-                  <p className="text-[0.72rem] text-muted dark:text-muted-dark">
-                    5 minutes ago
-                  </p>
-                </div>
-              </li>
-              <li className="flex gap-3">
-                <span className="mt-1 h-1.5 w-1.5 rounded-full bg-sky-500" />
-                <div>
-                  <p className="font-medium text-slate-900 dark:text-slate-50">
-                    New report generated: &quot;Weekly revenue&quot;.
-                  </p>
-                  <p className="text-[0.72rem] text-muted dark:text-muted-dark">
-                    32 minutes ago
-                  </p>
-                </div>
-              </li>
-              <li className="flex gap-3">
-                <span className="mt-1 h-1.5 w-1.5 rounded-full bg-amber-500" />
-                <div>
-                  <p className="font-medium text-slate-900 dark:text-slate-50">
-                    3 users flagged for review.
-                  </p>
-                  <p className="text-[0.72rem] text-muted dark:text-muted-dark">
-                    1 hour ago
-                  </p>
-                </div>
-              </li>
-            </ul>
-          </CardBody>
-        </Card>
       </div>
-    </AdminLayout>
+    </>
   );
 };

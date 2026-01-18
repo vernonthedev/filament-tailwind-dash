@@ -1,26 +1,12 @@
+/* Import the Inter font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  html {
-    @apply bg-background text-slate-900 text-base;
-  }
-
-  html.dark {
-    @apply bg-background-dark text-slate-100;
-  }
-
-  body {
-    @apply min-h-screen font-sans antialiased;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-  }
-
-  ::selection {
-    @apply bg-primary text-primary-foreground;
-  }
-
-  h1, h2, h3, h4 {
-    @apply font-semibold text-slate-900 dark:text-slate-50;
-  }
+    body {
+        @apply bg-gray-100 text-gray-900 antialiased dark:bg-gray-900 dark:text-white;
+    }
 }
