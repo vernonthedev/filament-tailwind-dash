@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Card, CardBody, CardHeader } from '../ui/Card';
 import { StatWidget } from '../ui/StatWidget';
-import { DocumentChartBarIcon, CalendarIcon, ArrowDownTrayIcon, EyeIcon, ClockIcon } from '@heroicons/react/24/outline';
+import { DocumentChartBarIcon, CalendarIcon, ArrowDownTrayIcon, EyeIcon, ClockIcon, ChevronDownIcon } from '@heroicons/react/24/outline';
 
 export const ReportsPage: React.FC = () => {
   const [selectedPeriod, setSelectedPeriod] = useState('last-30-days');
@@ -57,39 +57,48 @@ export const ReportsPage: React.FC = () => {
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
                 Report Type
               </label>
-              <select className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white">
-                <option>User Activity</option>
-                <option>Revenue</option>
-                <option>System Performance</option>
-                <option>Security Audit</option>
-              </select>
+              <div className="relative">
+                <select className="mt-1 block w-full appearance-none rounded-lg border border-gray-300 px-3 py-2 pr-10 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white">
+                  <option>User Activity</option>
+                  <option>Revenue</option>
+                  <option>System Performance</option>
+                  <option>Security Audit</option>
+                </select>
+                <ChevronDownIcon className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400 dark:text-gray-500" />
+              </div>
             </div>
 
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
                 Time Period
               </label>
-              <select
-                value={selectedPeriod}
-                onChange={(e) => setSelectedPeriod(e.target.value)}
-                className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
-              >
-                <option value="last-7-days">Last 7 days</option>
-                <option value="last-30-days">Last 30 days</option>
-                <option value="last-90-days">Last 90 days</option>
-                <option value="last-year">Last year</option>
-              </select>
+              <div className="relative">
+                <select
+                  value={selectedPeriod}
+                  onChange={(e) => setSelectedPeriod(e.target.value)}
+                  className="mt-1 block w-full appearance-none rounded-lg border border-gray-300 px-3 py-2 pr-10 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+                >
+                  <option value="last-7-days">Last 7 days</option>
+                  <option value="last-30-days">Last 30 days</option>
+                  <option value="last-90-days">Last 90 days</option>
+                  <option value="last-year">Last year</option>
+                </select>
+                <ChevronDownIcon className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400 dark:text-gray-500" />
+              </div>
             </div>
 
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
                 Format
               </label>
-              <select className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white">
-                <option>PDF</option>
-                <option>Excel</option>
-                <option>CSV</option>
-              </select>
+              <div className="relative">
+                <select className="mt-1 block w-full appearance-none rounded-lg border border-gray-300 px-3 py-2 pr-10 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white">
+                  <option>PDF</option>
+                  <option>Excel</option>
+                  <option>CSV</option>
+                </select>
+                <ChevronDownIcon className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400 dark:text-gray-500" />
+              </div>
             </div>
 
             <div className="flex items-end">
