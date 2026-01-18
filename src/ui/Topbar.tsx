@@ -14,34 +14,37 @@ export const Topbar: React.FC = () => {
   return (
     <header
       className="
-        sticky top-0 z-40
-        border-b border-border/80 dark:border-border-dark/80
-        bg-surface/80 dark:bg-surface-dark/80
-        backdrop-blur
+        sticky top-0 z-30
+        border-b border-border/70 dark:border-border-dark/70
+        bg-surface/95 dark:bg-surface-dark/95
+        backdrop-blur-sm
       "
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        {/* Left: Mobile menu + page title */}
         <div className="flex items-center gap-3">
-          <button className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border/70 bg-surface text-slate-700 hover:bg-slate-50 dark:border-border-dark/70 dark:bg-surface-dark dark:text-slate-200 dark:hover:bg-slate-900/80 md:hidden">
+          <button className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border/80 bg-surface text-slate-700 hover:bg-slate-50 dark:border-border-dark/80 dark:bg-surface-dark dark:text-slate-200 dark:hover:bg-slate-900/80 md:hidden">
             <Menu className="h-4 w-4" />
           </button>
 
-          <div className="hidden flex-col md:flex">
-            <span className="text-xs font-semibold uppercase tracking-[0.09em] text-muted dark:text-muted-dark">
+          <div className="flex flex-col">
+            <span className="text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-muted dark:text-muted-dark">
               Dashboard
             </span>
-            <span className="text-sm font-medium text-slate-900 dark:text-slate-100">
+            <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
               Overview
             </span>
           </div>
         </div>
 
-        <div className="flex flex-1 items-center justify-end gap-3">
-          <div className="hidden max-w-md flex-1 items-center md:flex">
+        {/* Right: Search, theme, notifications, user */}
+        <div className="flex items-center gap-2">
+          {/* Search */}
+          <div className="hidden w-56 md:block">
             <div
               className="
-                flex h-9 w-full items-center gap-2 rounded-lg border
-                border-border/80 bg-surface px-3 text-xs text-muted
+                flex h-8 items-center gap-2 rounded-md border
+                border-border/80 bg-surface px-2.5 text-[0.8rem] text-muted
                 shadow-sm shadow-slate-950/5
                 dark:border-border-dark/80 dark:bg-surface-dark dark:text-muted-dark
               "
@@ -50,17 +53,18 @@ export const Topbar: React.FC = () => {
               <input
                 type="text"
                 placeholder="Search..."
-                className="h-full w-full bg-transparent text-xs text-slate-900 placeholder:text-muted focus:outline-none dark:text-slate-100 dark:placeholder:text-muted-dark"
+                className="h-full w-full bg-transparent text-[0.78rem] text-slate-900 placeholder:text-muted focus:outline-none dark:text-slate-100 dark:placeholder:text-muted-dark"
               />
             </div>
           </div>
 
+          {/* Theme toggle */}
           <button
             onClick={toggleTheme}
             aria-label="Toggle theme"
             className="
-              inline-flex h-9 w-9 items-center justify-center
-              rounded-lg border border-border/80 bg-surface text-slate-700
+              inline-flex h-8 w-8 items-center justify-center
+              rounded-md border border-border/80 bg-surface text-slate-700
               shadow-sm shadow-slate-950/5
               hover:bg-slate-100
               dark:border-border-dark/80 dark:bg-surface-dark dark:text-slate-100 dark:hover:bg-slate-900/80
@@ -73,10 +77,11 @@ export const Topbar: React.FC = () => {
             )}
           </button>
 
+          {/* Notifications */}
           <button
             className="
-              inline-flex h-9 w-9 items-center justify-center
-              rounded-lg border border-border/80 bg-surface text-slate-700
+              inline-flex h-8 w-8 items-center justify-center
+              rounded-md border border-border/80 bg-surface text-slate-700
               shadow-sm shadow-slate-950/5
               hover:bg-slate-100
               dark:border-border-dark/80 dark:bg-surface-dark dark:text-slate-100 dark:hover:bg-slate-900/80
@@ -85,22 +90,22 @@ export const Topbar: React.FC = () => {
             <Bell className="h-4 w-4" />
           </button>
 
+          {/* User */}
           <button
             className="
-              flex items-center gap-2 rounded-lg border border-border/80 bg-surface px-2 py-1.5
-              shadow-sm shadow-slate-950/5
+              hidden items-center gap-2 rounded-md border border-border/80 bg-surface px-2.5 py-1.5
+              text-[0.8rem] shadow-sm shadow-slate-950/5
               hover:bg-slate-100
-              dark:border-border-dark/80 dark:bg-surface-dark dark:hover:bg-slate-900/80
+              dark:border-border-dark/80 dark:bg-surface-dark dark:text-slate-100 dark:hover:bg-slate-900/80
+              sm:flex
             "
           >
-            <div className="h-7 w-7 rounded-full bg-gradient-to-tr from-sky-500 to-indigo-500" />
-            <div className="hidden text-left text-xs md:block">
-              <div className="font-medium text-slate-900 dark:text-slate-100">
-                Jane Doe
-              </div>
-              <div className="text-[11px] text-muted dark:text-muted-dark">
+            <div className="h-7 w-7 rounded-full bg-gradient-to-tr from-indigo-500 to-violet-500" />
+            <div className="flex flex-col">
+              <span className="font-medium leading-tight">Jane Doe</span>
+              <span className="text-[0.7rem] text-muted dark:text-muted-dark leading-tight">
                 Administrator
-              </div>
+              </span>
             </div>
           </button>
         </div>

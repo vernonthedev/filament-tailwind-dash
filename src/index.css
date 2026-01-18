@@ -4,7 +4,7 @@
 
 @layer base {
   html {
-    @apply bg-background text-slate-900;
+    @apply bg-background text-slate-900 text-base;
   }
 
   html.dark {
@@ -12,11 +12,15 @@
   }
 
   body {
-    @apply min-h-screen font-sans;
+    @apply min-h-screen font-sans antialiased;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   ::selection {
     @apply bg-primary text-primary-foreground;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-semibold text-slate-900 dark:text-slate-50;
   }
 }

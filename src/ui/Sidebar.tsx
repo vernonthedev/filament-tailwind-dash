@@ -20,29 +20,30 @@ export const Sidebar: React.FC = () => {
     <aside
       className="
         hidden
-        border-r border-border/80 dark:border-border-dark/80
+        border-r border-border/70 dark:border-border-dark/70
         bg-surface dark:bg-surface-dark
-        shadow-soft/40
-        md:flex md:flex-col md:w-64
+        md:flex md:w-64 md:flex-col
       "
     >
-      <div className="flex h-16 items-center border-b border-border/70 dark:border-border-dark/70 px-6">
+      {/* Brand */}
+      <div className="flex h-14 items-center border-b border-border/70 px-4 dark:border-border-dark/70">
         <div className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground text-lg font-semibold">
-            F
+          <div className="flex h-7 w-7 items-center justify-center rounded-md bg-primary text-[0.75rem] font-semibold text-primary-foreground">
+            FA
           </div>
           <div className="flex flex-col">
             <span className="text-sm font-semibold tracking-tight">
-              Filament‑like
+              Filament Admin
             </span>
             <span className="text-xs text-muted dark:text-muted-dark">
-              Admin Panel
+              Demo panel
             </span>
           </div>
         </div>
       </div>
 
-      <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4 text-sm">
+      {/* Nav */}
+      <nav className="flex-1 space-y-0.5 overflow-y-auto px-2 py-3 text-sm">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = item.active;
@@ -50,7 +51,7 @@ export const Sidebar: React.FC = () => {
             <button
               key={item.label}
               className={[
-                'flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left transition-colors',
+                'flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-[0.82rem] transition',
                 isActive
                   ? 'bg-primary/10 text-primary dark:bg-primary/15'
                   : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-900/60',
@@ -63,14 +64,15 @@ export const Sidebar: React.FC = () => {
         })}
       </nav>
 
-      <div className="border-t border-border/70 dark:border-border-dark/70 px-4 py-3 text-xs text-muted dark:text-muted-dark">
+      {/* User footer */}
+      <div className="border-t border-border/70 px-3 py-3 text-xs text-muted dark:border-border-dark/70 dark:text-muted-dark">
         <div className="flex items-center gap-2">
           <div className="h-7 w-7 rounded-full bg-slate-200 dark:bg-slate-700" />
           <div className="space-y-0.5">
-            <p className="text-xs font-medium text-slate-800 dark:text-slate-100">
+            <p className="text-[0.8rem] font-medium text-slate-800 dark:text-slate-100">
               Jane Doe
             </p>
-            <p className="text-[11px] text-muted dark:text-muted-dark">
+            <p className="text-[0.7rem] text-muted dark:text-muted-dark">
               Administrator
             </p>
           </div>
