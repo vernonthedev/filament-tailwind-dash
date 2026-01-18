@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Card, CardBody, CardHeader } from '../ui/Card';
 import { StatWidget } from '../ui/StatWidget';
+import { Chart } from '../ui/Chart';
 import { DocumentChartBarIcon, CalendarIcon, ArrowDownTrayIcon, EyeIcon, ClockIcon, ChevronDownIcon } from '@heroicons/react/24/outline';
 
 export const ReportsPage: React.FC = () => {
@@ -227,6 +228,45 @@ export const ReportsPage: React.FC = () => {
           </div>
         </CardBody>
       </Card>
+
+      {/* Report Analytics */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <Card>
+          <CardHeader title="Report Generation Trends" description="Monthly report creation over time" />
+          <CardBody>
+            <Chart
+              type="line"
+              data={[
+                { name: 'Jan', reports: 12 },
+                { name: 'Feb', reports: 19 },
+                { name: 'Mar', reports: 15 },
+                { name: 'Apr', reports: 25 },
+                { name: 'May', reports: 22 },
+                { name: 'Jun', reports: 30 },
+              ]}
+              dataKey="reports"
+              height={250}
+            />
+          </CardBody>
+        </Card>
+
+        <Card>
+          <CardHeader title="Report Types Distribution" description="Breakdown by report category" />
+          <CardBody>
+            <Chart
+              type="pie"
+              data={[
+                { name: 'User Activity', value: 40 },
+                { name: 'Revenue', value: 30 },
+                { name: 'System Performance', value: 20 },
+                { name: 'Security', value: 10 },
+              ]}
+              dataKey="value"
+              height={250}
+            />
+          </CardBody>
+        </Card>
+      </div>
     </div>
   );
 };

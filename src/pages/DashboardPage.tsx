@@ -1,6 +1,7 @@
 import React from 'react';
 import { StatWidget } from '../ui/StatWidget';
 import { Card, CardBody, CardHeader } from '../ui/Card';
+import { Chart } from '../ui/Chart';
 import { ChartBarSquareIcon, CurrencyDollarIcon, UserIcon, UsersIcon } from '@heroicons/react/24/outline';
 
 export const DashboardPage: React.FC = () => {
@@ -44,8 +45,52 @@ export const DashboardPage: React.FC = () => {
       </div>
 
       {/* Content row */}
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        {/* Quick Stats Chart */}
+        <div className="lg:col-span-2">
+          <Card>
+            <CardHeader title="Revenue Overview" description="Monthly revenue for the past 6 months" />
+            <CardBody>
+              <Chart
+                type="area"
+                data={[
+                  { name: 'Jul', revenue: 24000 },
+                  { name: 'Aug', revenue: 13980 },
+                  { name: 'Sep', revenue: 98000 },
+                  { name: 'Oct', revenue: 39080 },
+                  { name: 'Nov', revenue: 48000 },
+                  { name: 'Dec', revenue: 38000 },
+                ]}
+                dataKey="revenue"
+                height={250}
+              />
+            </CardBody>
+          </Card>
+        </div>
+
+        {/* Traffic Sources */}
+        <div>
+          <Card>
+            <CardHeader title="Traffic Breakdown" description="Visitor sources this month" />
+            <CardBody>
+              <Chart
+                type="pie"
+                data={[
+                  { name: 'Direct', value: 45 },
+                  { name: 'Search', value: 30 },
+                  { name: 'Social', value: 15 },
+                  { name: 'Email', value: 10 },
+                ]}
+                dataKey="value"
+                height={250}
+              />
+            </CardBody>
+          </Card>
+        </div>
+      </div>
+
+      {/* Recent users table */}
       <div className="mt-6">
-        {/* Recent users table */}
         <Card>
           <CardHeader
             title="Recent users"

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Card, CardBody, CardHeader } from '../ui/Card';
 import { StatWidget } from '../ui/StatWidget';
+import { Chart } from '../ui/Chart';
 import {
   ChartBarSquareIcon,
   CurrencyDollarIcon,
@@ -275,6 +276,91 @@ export const ComponentsPage: React.FC = () => {
             </div>
           </CardBody>
         </Card>
+      </section>
+
+      {/* Charts */}
+      <section>
+        <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Charts</h2>
+        <div className="space-y-6">
+          <div>
+            <h3 className="text-md font-medium text-gray-900 dark:text-white mb-3">Line Chart</h3>
+            <Card>
+              <CardBody>
+                <Chart
+                  type="line"
+                  data={[
+                    { name: 'Jan', value: 400 },
+                    { name: 'Feb', value: 300 },
+                    { name: 'Mar', value: 600 },
+                    { name: 'Apr', value: 800 },
+                    { name: 'May', value: 500 },
+                  ]}
+                  dataKey="value"
+                  height={200}
+                />
+              </CardBody>
+            </Card>
+          </div>
+
+          <div>
+            <h3 className="text-md font-medium text-gray-900 dark:text-white mb-3">Bar Chart</h3>
+            <Card>
+              <CardBody>
+                <Chart
+                  type="bar"
+                  data={[
+                    { name: 'A', value: 2400 },
+                    { name: 'B', value: 1398 },
+                    { name: 'C', value: 9800 },
+                    { name: 'D', value: 3908 },
+                    { name: 'E', value: 4800 },
+                  ]}
+                  dataKey="value"
+                  height={200}
+                />
+              </CardBody>
+            </Card>
+          </div>
+
+          <div>
+            <h3 className="text-md font-medium text-gray-900 dark:text-white mb-3">Area Chart</h3>
+            <Card>
+              <CardBody>
+                <Chart
+                  type="area"
+                  data={[
+                    { name: 'Jan', value: 4000 },
+                    { name: 'Feb', value: 3000 },
+                    { name: 'Mar', value: 2000 },
+                    { name: 'Apr', value: 2780 },
+                    { name: 'May', value: 1890 },
+                  ]}
+                  dataKey="value"
+                  height={200}
+                />
+              </CardBody>
+            </Card>
+          </div>
+
+          <div>
+            <h3 className="text-md font-medium text-gray-900 dark:text-white mb-3">Pie Chart</h3>
+            <Card>
+              <CardBody>
+                <Chart
+                  type="pie"
+                  data={[
+                    { name: 'Desktop', value: 400 },
+                    { name: 'Mobile', value: 300 },
+                    { name: 'Tablet', value: 200 },
+                    { name: 'Other', value: 100 },
+                  ]}
+                  dataKey="value"
+                  height={200}
+                />
+              </CardBody>
+            </Card>
+          </div>
+        </div>
       </section>
     </div>
   );

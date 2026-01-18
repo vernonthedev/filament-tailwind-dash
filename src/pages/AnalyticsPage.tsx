@@ -1,6 +1,7 @@
 import React from 'react';
 import { Card, CardBody, CardHeader } from '../ui/Card';
 import { StatWidget } from '../ui/StatWidget';
+import { Chart } from '../ui/Chart';
 import { ChartBarSquareIcon, CurrencyDollarIcon, UserIcon, UsersIcon, ArrowTrendingUpIcon, ArrowTrendingDownIcon } from '@heroicons/react/24/outline';
 
 export const AnalyticsPage: React.FC = () => {
@@ -52,32 +53,180 @@ export const AnalyticsPage: React.FC = () => {
         <Card>
           <CardHeader title="User Growth" description="Monthly active users over time" />
           <CardBody>
-            <div className="h-64 flex items-center justify-center bg-gray-50 dark:bg-gray-800 rounded-lg">
-              <div className="text-center">
-                <ChartBarSquareIcon className="mx-auto h-12 w-12 text-gray-400" />
-                <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                  User Growth Chart
-                </p>
-                <p className="text-xs text-gray-400 dark:text-gray-500">
-                  Chart implementation coming soon
-                </p>
-              </div>
-            </div>
+            <Chart
+              type="area"
+              data={[
+                { name: 'Jan', users: 4000 },
+                { name: 'Feb', users: 3000 },
+                { name: 'Mar', users: 5000 },
+                { name: 'Apr', users: 4500 },
+                { name: 'May', users: 6000 },
+                { name: 'Jun', users: 5500 },
+                { name: 'Jul', users: 7000 },
+                { name: 'Aug', users: 6500 },
+                { name: 'Sep', users: 8000 },
+                { name: 'Oct', users: 7500 },
+                { name: 'Nov', users: 9000 },
+                { name: 'Dec', users: 8500 },
+              ]}
+              dataKey="users"
+              height={250}
+            />
           </CardBody>
         </Card>
 
         <Card>
           <CardHeader title="Traffic Sources" description="Where your visitors come from" />
           <CardBody>
-            <div className="h-64 flex items-center justify-center bg-gray-50 dark:bg-gray-800 rounded-lg">
-              <div className="text-center">
-                <ArrowTrendingUpIcon className="mx-auto h-12 w-12 text-gray-400" />
-                <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                  Traffic Sources Chart
-                </p>
-                <p className="text-xs text-gray-400 dark:text-gray-500">
-                  Chart implementation coming soon
-                </p>
+            <Chart
+              type="pie"
+              data={[
+                { name: 'Direct', value: 35 },
+                { name: 'Social Media', value: 25 },
+                { name: 'Search Engines', value: 20 },
+                { name: 'Email', value: 15 },
+                { name: 'Referral', value: 5 },
+              ]}
+              dataKey="value"
+              height={250}
+            />
+          </CardBody>
+        </Card>
+      </div>
+
+      {/* Additional Charts */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <Card>
+          <CardHeader title="Revenue Trend" description="Monthly revenue over time" />
+          <CardBody>
+            <Chart
+              type="line"
+              data={[
+                { name: 'Jan', revenue: 24000 },
+                { name: 'Feb', revenue: 13980 },
+                { name: 'Mar', revenue: 98000 },
+                { name: 'Apr', revenue: 39080 },
+                { name: 'May', revenue: 48000 },
+                { name: 'Jun', revenue: 38000 },
+                { name: 'Jul', revenue: 43000 },
+                { name: 'Aug', revenue: 52000 },
+                { name: 'Sep', revenue: 49000 },
+                { name: 'Oct', revenue: 61000 },
+                { name: 'Nov', revenue: 58000 },
+                { name: 'Dec', revenue: 67000 },
+              ]}
+              dataKey="revenue"
+              height={250}
+            />
+          </CardBody>
+        </Card>
+
+        <Card>
+          <CardHeader title="Page Views" description="Daily page views for the last 30 days" />
+          <CardBody>
+            <Chart
+              type="bar"
+              data={[
+                { name: 'Day 1', views: 1200 },
+                { name: 'Day 5', views: 1900 },
+                { name: 'Day 10', views: 1800 },
+                { name: 'Day 15', views: 2200 },
+                { name: 'Day 20', views: 2100 },
+                { name: 'Day 25', views: 2400 },
+                { name: 'Day 30', views: 2600 },
+              ]}
+              dataKey="views"
+              height={250}
+            />
+          </CardBody>
+        </Card>
+      </div>
+
+      {/* More Analytics */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <Card>
+          <CardHeader title="Device Types" description="User devices breakdown" />
+          <CardBody>
+            <Chart
+              type="pie"
+              data={[
+                { name: 'Desktop', value: 55 },
+                { name: 'Mobile', value: 35 },
+                { name: 'Tablet', value: 10 },
+              ]}
+              dataKey="value"
+              height={200}
+            />
+          </CardBody>
+        </Card>
+
+        <Card>
+          <CardHeader title="Top Pages" description="Most visited pages" />
+          <CardBody>
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-sm text-gray-600 dark:text-gray-300">Dashboard</span>
+                <span className="text-sm font-medium text-gray-900 dark:text-white">2,847</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-sm text-gray-600 dark:text-gray-300">Users</span>
+                <span className="text-sm font-medium text-gray-900 dark:text-white">1,923</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-sm text-gray-600 dark:text-gray-300">Analytics</span>
+                <span className="text-sm font-medium text-gray-900 dark:text-white">1,456</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-sm text-gray-600 dark:text-gray-300">Reports</span>
+                <span className="text-sm font-medium text-gray-900 dark:text-white">987</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-sm text-gray-600 dark:text-gray-300">Settings</span>
+                <span className="text-sm font-medium text-gray-900 dark:text-white">654</span>
+              </div>
+            </div>
+          </CardBody>
+        </Card>
+
+        <Card>
+          <CardHeader title="Conversion Funnel" description="User journey completion" />
+          <CardBody>
+            <div className="space-y-4">
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <span className="text-sm text-gray-600 dark:text-gray-300">Visitors</span>
+                  <span className="text-sm font-medium text-gray-900 dark:text-white">10,000</span>
+                </div>
+                <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                  <div className="bg-primary-600 h-2 rounded-full" style={{ width: '100%' }}></div>
+                </div>
+              </div>
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <span className="text-sm text-gray-600 dark:text-gray-300">Sign-ups</span>
+                  <span className="text-sm font-medium text-gray-900 dark:text-white">3,200</span>
+                </div>
+                <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                  <div className="bg-primary-600 h-2 rounded-full" style={{ width: '32%' }}></div>
+                </div>
+              </div>
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <span className="text-sm text-gray-600 dark:text-gray-300">Active Users</span>
+                  <span className="text-sm font-medium text-gray-900 dark:text-white">1,847</span>
+                </div>
+                <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                  <div className="bg-primary-600 h-2 rounded-full" style={{ width: '18.47%' }}></div>
+                </div>
+              </div>
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <span className="text-sm text-gray-600 dark:text-gray-300">Paying Customers</span>
+                  <span className="text-sm font-medium text-gray-900 dark:text-white">324</span>
+                </div>
+                <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                  <div className="bg-primary-600 h-2 rounded-full" style={{ width: '3.24%' }}></div>
+                </div>
               </div>
             </div>
           </CardBody>
