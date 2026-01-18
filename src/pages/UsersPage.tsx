@@ -50,7 +50,7 @@ export const UsersPage: React.FC = () => {
         </h1>
         <button
           onClick={() => navigate('/users/create')}
-          className="inline-flex items-center justify-center rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:bg-primary-500 dark:hover:bg-primary-400"
+          className="inline-flex items-center justify-center rounded-full bg-primary-600 px-6 py-3 text-sm font-semibold text-white hover:bg-primary-700 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:bg-primary-500 dark:hover:bg-primary-400"
         >
           <PlusIcon className="mr-2 h-4 w-4" />
           Add user
@@ -143,20 +143,20 @@ export const UsersPage: React.FC = () => {
                       <div className="flex justify-end space-x-2">
                         <button
                           onClick={() => navigate(`/users/${user.id}/edit`)}
-                          className="text-primary-600 hover:text-primary-500 dark:text-primary-500 dark:hover:text-primary-400"
+                          className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-50 text-primary-600 hover:bg-primary-100 transition-colors dark:bg-primary-900/20 dark:text-primary-400 dark:hover:bg-primary-900/40"
                           title="Edit user"
                         >
-                          <PencilIcon className="h-5 w-5" />
+                          <PencilIcon className="h-4 w-4" />
                         </button>
                         <button
                           onClick={() => {
                             setSelectedUser(user);
                             setIsDeleteModalOpen(true);
                           }}
-                          className="text-red-600 hover:text-red-500 dark:text-red-500 dark:hover:text-red-400"
+                          className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-red-50 text-red-600 hover:bg-red-100 transition-colors dark:bg-red-900/20 dark:text-red-400 dark:hover:bg-red-900/40"
                           title="Delete user"
                         >
-                          <TrashIcon className="h-5 w-5" />
+                          <TrashIcon className="h-4 w-4" />
                         </button>
                       </div>
                     </td>
