@@ -91,7 +91,7 @@ const navItems = [
 
 export const Sidebar: React.FC = () => {
   const [isCollapsed, setIsCollapsed] = useState(false);
-  const [expandedItems, setExpandedItems] = useState<Set<string>>(new Set(['Authentication', 'Users', 'Reports', 'Analytics', 'Components']));
+  const [expandedItems, setExpandedItems] = useState<Set<string>>(new Set());
   return (
     <aside
       className={`
