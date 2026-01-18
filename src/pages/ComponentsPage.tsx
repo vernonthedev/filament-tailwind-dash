@@ -2,7 +2,20 @@ import React, { useState } from 'react';
 import { Card, CardBody, CardHeader } from '../ui/Card';
 import { Pagination } from '../ui/Pagination';
 import { StatWidget } from '../ui/StatWidget';
-import { Chart } from '../ui/Chart';
+import {
+  Chart,
+  Alert,
+  Modal,
+  Button,
+  Table,
+  Input,
+  Form,
+  FormField,
+  FormActions,
+  Container,
+  Grid,
+  Section
+} from '../components';
 import {
   ChartBarSquareIcon,
   CurrencyDollarIcon,
@@ -304,200 +317,108 @@ export const ComponentsPage: React.FC = () => {
       </section>
 
       {/* Charts */}
-      <section>
-        <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Charts</h2>
-        <div className="space-y-6">
-          <div>
-            <h3 className="text-md font-medium text-gray-900 dark:text-white mb-3">Line Chart</h3>
-            <Card>
-              <CardBody>
-                <Chart
-                  type="line"
-                  data={[
-                    { name: 'Jan', value: 400 },
-                    { name: 'Feb', value: 300 },
-                    { name: 'Mar', value: 600 },
-                    { name: 'Apr', value: 800 },
-                    { name: 'May', value: 500 },
-                  ]}
-                  dataKey="value"
-                  height={200}
-                />
-              </CardBody>
-            </Card>
-          </div>
+      <Section title="Charts" description="Various chart types for data visualization">
+        <Grid cols={2} gap="lg">
+          <Card>
+            <CardHeader title="Line Chart" description="Track trends over time" />
+            <CardBody>
+              <Chart
+                type="line"
+                data={[
+                  { name: 'Jan', value: 400 },
+                  { name: 'Feb', value: 300 },
+                  { name: 'Mar', value: 600 },
+                  { name: 'Apr', value: 800 },
+                  { name: 'May', value: 500 },
+                ]}
+                dataKey="value"
+                height={250}
+                colors={['#3b82f6']}
+              />
+            </CardBody>
+          </Card>
 
-          <div>
-            <h3 className="text-md font-medium text-gray-900 dark:text-white mb-3">Bar Chart</h3>
-            <Card>
-              <CardBody>
-                <Chart
-                  type="bar"
-                  data={[
-                    { name: 'A', value: 2400 },
-                    { name: 'B', value: 1398 },
-                    { name: 'C', value: 9800 },
-                    { name: 'D', value: 3908 },
-                    { name: 'E', value: 4800 },
-                  ]}
-                  dataKey="value"
-                  height={200}
-                />
-              </CardBody>
-            </Card>
-          </div>
+          <Card>
+            <CardHeader title="Bar Chart" description="Compare values across categories" />
+            <CardBody>
+              <Chart
+                type="bar"
+                data={[
+                  { name: 'A', value: 2400 },
+                  { name: 'B', value: 1398 },
+                  { name: 'C', value: 9800 },
+                  { name: 'D', value: 3908 },
+                  { name: 'E', value: 4800 },
+                ]}
+                dataKey="value"
+                height={250}
+                colors={['#10b981']}
+              />
+            </CardBody>
+          </Card>
 
-          <div>
-            <h3 className="text-md font-medium text-gray-900 dark:text-white mb-3">Area Chart</h3>
-            <Card>
-              <CardBody>
-                <Chart
-                  type="area"
-                  data={[
-                    { name: 'Jan', value: 4000 },
-                    { name: 'Feb', value: 3000 },
-                    { name: 'Mar', value: 2000 },
-                    { name: 'Apr', value: 2780 },
-                    { name: 'May', value: 1890 },
-                  ]}
-                  dataKey="value"
-                  height={200}
-                />
-              </CardBody>
-            </Card>
-          </div>
+          <Card>
+            <CardHeader title="Area Chart" description="Show cumulative data" />
+            <CardBody>
+              <Chart
+                type="area"
+                data={[
+                  { name: 'Jan', value: 4000 },
+                  { name: 'Feb', value: 3000 },
+                  { name: 'Mar', value: 2000 },
+                  { name: 'Apr', value: 2780 },
+                  { name: 'May', value: 1890 },
+                ]}
+                dataKey="value"
+                height={250}
+                colors={['#f59e0b']}
+              />
+            </CardBody>
+          </Card>
 
-          <div>
-            <h3 className="text-md font-medium text-gray-900 dark:text-white mb-3">Pie Chart</h3>
-            <Card>
-              <CardBody>
-                <Chart
-                  type="pie"
-                  data={[
-                    { name: 'Desktop', value: 400 },
-                    { name: 'Mobile', value: 300 },
-                    { name: 'Tablet', value: 200 },
-                    { name: 'Other', value: 100 },
-                  ]}
-                  dataKey="value"
-                  height={200}
-                />
-              </CardBody>
-            </Card>
-          </div>
-        </div>
-      </section>
+          <Card>
+            <CardHeader title="Pie Chart" description="Display proportions" />
+            <CardBody>
+              <Chart
+                type="pie"
+                data={[
+                  { name: 'Desktop', value: 400 },
+                  { name: 'Mobile', value: 300 },
+                  { name: 'Tablet', value: 200 },
+                  { name: 'Other', value: 100 },
+                ]}
+                dataKey="value"
+                height={250}
+                colors={['#3b82f6', '#10b981', '#f59e0b', '#ef4444']}
+                showLegend
+              />
+            </CardBody>
+          </Card>
+        </Grid>
+      </Section>
 
       {/* Alerts */}
       <section>
         <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Alerts</h2>
-        <div className="space-y-6">
+        <div className="space-y-4">
           <div>
             <h3 className="text-md font-medium text-gray-900 dark:text-white mb-3">Success Alert</h3>
-            <div className="group relative overflow-hidden rounded-2xl bg-gradient-to-r from-emerald-50 to-green-50 p-6 shadow-lg ring-1 ring-emerald-200/50 dark:from-emerald-900/20 dark:to-green-900/20 dark:ring-emerald-700/50">
-              <div className="absolute inset-0 bg-gradient-to-r from-emerald-400/10 to-green-400/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-              <div className="relative flex items-start space-x-4">
-                <div className="flex-shrink-0">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-green-500 shadow-lg">
-                    <svg className="h-6 w-6 text-white" viewBox="0 0 20 20" fill="currentColor">
-                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                    </svg>
-                  </div>
-                </div>
-                <div className="flex-1">
-                  <h4 className="text-lg font-semibold text-emerald-800 dark:text-emerald-200">Success!</h4>
-                  <p className="mt-1 text-sm text-emerald-700 dark:text-emerald-300">
-                    Your changes have been saved successfully. All data is now up to date.
-                  </p>
-                </div>
-                <button className="flex-shrink-0 opacity-60 hover:opacity-100 transition-opacity">
-                  <svg className="h-5 w-5 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                </button>
-              </div>
-            </div>
+            <Alert type="success" message="Your changes have been saved successfully." />
           </div>
 
           <div>
             <h3 className="text-md font-medium text-gray-900 dark:text-white mb-3">Warning Alert</h3>
-            <div className="group relative overflow-hidden rounded-2xl bg-gradient-to-r from-amber-50 to-yellow-50 p-6 shadow-lg ring-1 ring-amber-200/50 dark:from-amber-900/20 dark:to-yellow-900/20 dark:ring-amber-700/50">
-              <div className="absolute inset-0 bg-gradient-to-r from-amber-400/10 to-yellow-400/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-              <div className="relative flex items-start space-x-4">
-                <div className="flex-shrink-0">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-yellow-500 shadow-lg">
-                    <svg className="h-6 w-6 text-white" viewBox="0 0 20 20" fill="currentColor">
-                      <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
-                    </svg>
-                  </div>
-                </div>
-                <div className="flex-1">
-                  <h4 className="text-lg font-semibold text-amber-800 dark:text-amber-200">Attention Required</h4>
-                  <p className="mt-1 text-sm text-amber-700 dark:text-amber-300">
-                    Please review your input before proceeding. Some fields may need correction.
-                  </p>
-                </div>
-                <button className="flex-shrink-0 opacity-60 hover:opacity-100 transition-opacity">
-                  <svg className="h-5 w-5 text-amber-600 dark:text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                </button>
-              </div>
-            </div>
+            <Alert type="warning" message="Please review your input before proceeding." />
           </div>
 
           <div>
             <h3 className="text-md font-medium text-gray-900 dark:text-white mb-3">Error Alert</h3>
-            <div className="group relative overflow-hidden rounded-2xl bg-gradient-to-r from-red-50 to-rose-50 p-6 shadow-lg ring-1 ring-red-200/50 dark:from-red-900/20 dark:to-rose-900/20 dark:ring-red-700/50">
-              <div className="absolute inset-0 bg-gradient-to-r from-red-400/10 to-rose-400/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-              <div className="relative flex items-start space-x-4">
-                <div className="flex-shrink-0">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-red-400 to-rose-500 shadow-lg">
-                    <svg className="h-6 w-6 text-white" viewBox="0 0 20 20" fill="currentColor">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
-                    </svg>
-                  </div>
-                </div>
-                <div className="flex-1">
-                  <h4 className="text-lg font-semibold text-red-800 dark:text-red-200">Something went wrong</h4>
-                  <p className="mt-1 text-sm text-red-700 dark:text-red-300">
-                    There was an error processing your request. Please try again or contact support.
-                  </p>
-                </div>
-                <button className="flex-shrink-0 opacity-60 hover:opacity-100 transition-opacity">
-                  <svg className="h-5 w-5 text-red-600 dark:text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                </button>
-              </div>
-            </div>
+            <Alert type="error" message="There was an error processing your request." />
           </div>
 
           <div>
             <h3 className="text-md font-medium text-gray-900 dark:text-white mb-3">Info Alert</h3>
-            <div className="group relative overflow-hidden rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 p-6 shadow-lg ring-1 ring-blue-200/50 dark:from-blue-900/20 dark:to-indigo-900/20 dark:ring-blue-700/50">
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-400/10 to-indigo-400/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-              <div className="relative flex items-start space-x-4">
-                <div className="flex-shrink-0">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-400 to-indigo-500 shadow-lg">
-                    <svg className="h-6 w-6 text-white" viewBox="0 0 20 20" fill="currentColor">
-                      <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
-                    </svg>
-                  </div>
-                </div>
-                <div className="flex-1">
-                  <h4 className="text-lg font-semibold text-blue-800 dark:text-blue-200">Information</h4>
-                  <p className="mt-1 text-sm text-blue-700 dark:text-blue-300">
-                    This is an informational message with some helpful details for you.
-                  </p>
-                </div>
-                <button className="flex-shrink-0 opacity-60 hover:opacity-100 transition-opacity">
-                  <svg className="h-5 w-5 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                </button>
-              </div>
-            </div>
+            <Alert type="info" message="This is an informational message." />
           </div>
         </div>
       </section>
@@ -508,113 +429,232 @@ export const ComponentsPage: React.FC = () => {
         <div className="space-y-4">
           <div>
             <h3 className="text-md font-medium text-gray-900 dark:text-white mb-3">Basic Modal</h3>
-            <button
-              onClick={() => setIsBasicModalOpen(true)}
-              className="inline-flex items-center justify-center rounded-full bg-primary-600 px-6 py-3 text-sm font-semibold text-white hover:bg-primary-700 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:bg-primary-500 dark:hover:bg-primary-400"
-            >
+            <Button onClick={() => setIsBasicModalOpen(true)}>
               Open Basic Modal
-            </button>
+            </Button>
           </div>
 
           <div>
             <h3 className="text-md font-medium text-gray-900 dark:text-white mb-3">Confirmation Modal</h3>
-            <button
-              onClick={() => setIsConfirmModalOpen(true)}
-              className="inline-flex items-center justify-center rounded-full bg-red-600 px-6 py-3 text-sm font-semibold text-white hover:bg-red-700 transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 dark:bg-red-500 dark:hover:bg-red-400"
-            >
+            <Button variant="danger" onClick={() => setIsConfirmModalOpen(true)}>
               Open Confirmation Modal
-            </button>
+            </Button>
           </div>
         </div>
 
         {/* Basic Modal */}
-        {isBasicModalOpen && (
-          <div className="fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
-            <div className="flex min-h-screen items-center justify-center px-4 text-center">
-              <div className="fixed inset-0 bg-gray-500/75 backdrop-blur-sm transition-opacity" aria-hidden="true" onClick={() => setIsBasicModalOpen(false)}></div>
-              <div className="relative inline-block w-full max-w-lg transform overflow-hidden rounded-xl bg-white text-left shadow-2xl transition-all dark:bg-gray-800">
-                <div className="px-6 py-4">
-                  <div className="flex items-center">
-                    <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-primary-50 dark:bg-primary-900/50">
-                      <svg className="h-5 w-5 text-primary-600 dark:text-primary-400" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 3a.75.75 0 001.416.744L14.75 14.5l.041-.02a.75.75 0 011.063.852l-.708 3a.75.75 0 001.416.744L18 17.25l.041-.02a.75.75 0 011.063.852L18.396 21a.75.75 0 001.416-.744l-.708-3a.75.75 0 01.416-.744l3-.75a.75.75 0 00.416-1.28l-3-.75a.75.75 0 01-.416-.744l.708-3a.75.75 0 00-1.416-.744L16.5 9.25l-.041.02a.75.75 0 01-1.063-.852l.708-3a.75.75 0 00-1.416.744L13.5 7.5l-.041.02a.75.75 0 01-1.063-.852l.708-3a.75.75 0 00-1.416.744L11.25 5.25l-.041.02a.75.75 0 01-1.063-.852l.708-3a.75.75 0 00-1.416.744L9 7.5l-.041.02a.75.75 0 01-1.063-.852l.708-3a.75.75 0 00-1.416.744L7.5 9.25 6.957 9.33a.75.75 0 01-.832-.986l.708-3a.75.75 0 00-1.416-.744L3.75 7.5l-.041.02a.75.75 0 01-1.063-.852l.708-3a.75.75 0 00-1.416.744L2.25 9.25l-.041.02a.75.75 0 011.063.852l-.708 3a.75.75 0 001.416.744L5.25 14.5l.041-.02a.75.75 0 011.063.852l-.708 3a.75.75 0 001.416-.744L7.5 17.25l.041-.02a.75.75 0 011.063.852L7.855 21a.75.75 0 001.416-.744l.708-3a.75.75 0 01.416-.744l3-.75a.75.75 0 00.416-1.28l-3-.75a.75.75 0 01-.416-.744l.708-3a.75.75 0 00-1.416-.744L9.75 11.25z" />
-                      </svg>
-                    </div>
-                    <div className="ml-4">
-                      <h3 className="text-lg font-semibold text-gray-900 dark:text-white" id="modal-title">
-                        Basic Modal
-                      </h3>
-                      <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                        This is a basic modal dialog. You can put any content here.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div className="flex items-center justify-end space-x-3 bg-gray-50 px-6 py-4 dark:bg-gray-700/50">
-                  <button
-                    type="button"
-                    onClick={() => setIsBasicModalOpen(false)}
-                    className="rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-gray-900 ring-1 ring-gray-300 hover:bg-gray-50 transition-colors dark:bg-gray-800 dark:text-gray-300 dark:ring-gray-600 dark:hover:bg-gray-700"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setIsBasicModalOpen(false)}
-                    className="rounded-full bg-primary-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-primary-700 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 dark:bg-primary-500 dark:hover:bg-primary-400"
-                  >
-                    Confirm
-                  </button>
-                </div>
-              </div>
-            </div>
+        <Modal
+          isOpen={isBasicModalOpen}
+          onClose={() => setIsBasicModalOpen(false)}
+          title="Basic Modal"
+        >
+          <p className="text-gray-600 dark:text-gray-400">
+            This is a basic modal dialog. You can put any content here.
+          </p>
+          <div className="mt-6 flex justify-end space-x-3">
+            <Button variant="secondary" onClick={() => setIsBasicModalOpen(false)}>
+              Cancel
+            </Button>
+            <Button onClick={() => setIsBasicModalOpen(false)}>
+              Confirm
+            </Button>
           </div>
-        )}
+        </Modal>
 
         {/* Confirmation Modal */}
-        {isConfirmModalOpen && (
-          <div className="fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
-            <div className="flex min-h-screen items-center justify-center px-4 text-center">
-              <div className="fixed inset-0 bg-gray-500/75 backdrop-blur-sm transition-opacity" aria-hidden="true" onClick={() => setIsConfirmModalOpen(false)}></div>
-              <div className="relative inline-block w-full max-w-lg transform overflow-hidden rounded-xl bg-white text-left shadow-2xl transition-all dark:bg-gray-800">
-                <div className="px-6 py-4">
-                  <div className="flex items-center">
-                    <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-red-50 dark:bg-red-900/50">
-                      <svg className="h-5 w-5 text-red-600 dark:text-red-400" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
-                      </svg>
-                    </div>
-                    <div className="ml-4">
-                      <h3 className="text-lg font-semibold text-gray-900 dark:text-white" id="modal-title">
-                        Delete Item
-                      </h3>
-                      <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                        Are you sure you want to delete this item? This action cannot be undone.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div className="flex items-center justify-end space-x-3 bg-gray-50 px-6 py-4 dark:bg-gray-700/50">
-                  <button
-                    type="button"
-                    onClick={() => setIsConfirmModalOpen(false)}
-                    className="rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-gray-900 ring-1 ring-gray-300 hover:bg-gray-50 transition-colors dark:bg-gray-800 dark:text-gray-300 dark:ring-gray-600 dark:hover:bg-gray-700"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setIsConfirmModalOpen(false)}
-                    className="rounded-full bg-red-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-red-700 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 dark:bg-red-500 dark:hover:bg-red-400"
-                  >
-                    Delete
-                  </button>
-                </div>
+        <Modal
+          isOpen={isConfirmModalOpen}
+          onClose={() => setIsConfirmModalOpen(false)}
+          title="Delete Item"
+        >
+          <p className="text-gray-600 dark:text-gray-400">
+            Are you sure you want to delete this item? This action cannot be undone.
+          </p>
+          <div className="mt-6 flex justify-end space-x-3">
+            <Button variant="secondary" onClick={() => setIsConfirmModalOpen(false)}>
+              Cancel
+            </Button>
+            <Button variant="danger" onClick={() => setIsConfirmModalOpen(false)}>
+              Delete
+            </Button>
+          </div>
+        </Modal>
+      </section>
+
+      {/* Forms */}
+      <Section title="Forms" description="Form components and validation examples">
+        <Grid cols={2} gap="lg">
+          <Card>
+            <CardHeader title="Basic Form" description="Simple form with validation" />
+            <CardBody>
+              <Form
+                onSubmit={(values) => {
+                  console.log('Form submitted:', values);
+                  alert('Form submitted successfully!');
+                }}
+              >
+                <FormField name="email" label="Email" required>
+                  {({ value, onChange, onBlur }) => (
+                    <Input
+                      type="email"
+                      value={value || ''}
+                      onChange={(e) => onChange(e.target.value)}
+                      onBlur={onBlur}
+                      placeholder="Enter your email"
+                    />
+                  )}
+                </FormField>
+
+                <FormField name="name" label="Full Name" required>
+                  {({ value, onChange, onBlur }) => (
+                    <Input
+                      value={value || ''}
+                      onChange={(e) => onChange(e.target.value)}
+                      onBlur={onBlur}
+                      placeholder="Enter your full name"
+                    />
+                  )}
+                </FormField>
+
+                <FormField name="message" label="Message">
+                  {({ value, onChange, onBlur }) => (
+                    <textarea
+                      value={value || ''}
+                      onChange={(e) => onChange(e.target.value)}
+                      onBlur={onBlur}
+                      rows={3}
+                      className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+                      placeholder="Enter your message"
+                    />
+                  )}
+                </FormField>
+
+                <FormActions>
+                  <Button type="submit">Submit Form</Button>
+                </FormActions>
+              </Form>
+            </CardBody>
+          </Card>
+
+          <Card>
+            <CardHeader title="Form Fields" description="Different input types" />
+            <CardBody className="space-y-4">
+              <div>
+                <h4 className="text-sm font-medium text-gray-900 dark:text-white mb-2">Text Input</h4>
+                <Input placeholder="Enter text..." />
               </div>
+
+              <div>
+                <h4 className="text-sm font-medium text-gray-900 dark:text-white mb-2">Email Input</h4>
+                <Input type="email" placeholder="Enter email..." />
+              </div>
+
+              <div>
+                <h4 className="text-sm font-medium text-gray-900 dark:text-white mb-2">Password Input</h4>
+                <Input type="password" placeholder="Enter password..." />
+              </div>
+
+              <div>
+                <h4 className="text-sm font-medium text-gray-900 dark:text-white mb-2">Select Input</h4>
+                <select className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white">
+                  <option value="">Select an option</option>
+                  <option value="option1">Option 1</option>
+                  <option value="option2">Option 2</option>
+                  <option value="option3">Option 3</option>
+                </select>
+              </div>
+
+              <div>
+                <h4 className="text-sm font-medium text-gray-900 dark:text-white mb-2">Checkbox</h4>
+                <label className="flex items-center">
+                  <input
+                    type="checkbox"
+                    className="h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700"
+                  />
+                  <span className="ml-2 text-sm text-gray-700 dark:text-gray-300">Accept terms and conditions</span>
+                </label>
+              </div>
+            </CardBody>
+          </Card>
+        </Grid>
+      </Section>
+
+      {/* Tables */}
+      <Section title="Tables" description="Data tables with sorting and pagination">
+        <Card>
+          <CardHeader title="Data Table" description="Responsive table with sample data" />
+          <CardBody className="p-0">
+            <Table
+              data={[
+                { id: 1, name: 'John Doe', email: 'john@example.com', role: 'Admin', status: 'Active' },
+                { id: 2, name: 'Jane Smith', email: 'jane@example.com', role: 'Editor', status: 'Active' },
+                { id: 3, name: 'Bob Johnson', email: 'bob@example.com', role: 'User', status: 'Inactive' },
+                { id: 4, name: 'Alice Brown', email: 'alice@example.com', role: 'Editor', status: 'Active' },
+                { id: 5, name: 'Charlie Wilson', email: 'charlie@example.com', role: 'User', status: 'Pending' },
+              ]}
+              columns={[
+                { key: 'name', header: 'Name', className: 'font-semibold' },
+                { key: 'email', header: 'Email' },
+                { key: 'role', header: 'Role' },
+                {
+                  key: 'status',
+                  header: 'Status',
+                  render: (value) => (
+                    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                      value === 'Active'
+                        ? 'bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-400'
+                        : value === 'Inactive'
+                        ? 'bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-400'
+                        : 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/50 dark:text-yellow-400'
+                    }`}>
+                      {value}
+                    </span>
+                  )
+                },
+              ]}
+              striped
+              hoverable
+            />
+            <Pagination
+              currentPage={1}
+              totalPages={3}
+              onPageChange={() => {}}
+            />
+          </CardBody>
+        </Card>
+      </Section>
+
+      {/* Layout Components */}
+      <Section title="Layout Components" description="Reusable layout utilities">
+        <div className="space-y-8">
+          <div>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Grid System</h3>
+            <Grid cols={3} gap="md" className="mb-6">
+              <div className="p-4 bg-blue-50 rounded-lg text-center dark:bg-blue-900/20">
+                <p className="text-blue-800 dark:text-blue-200">Grid Item 1</p>
+              </div>
+              <div className="p-4 bg-green-50 rounded-lg text-center dark:bg-green-900/20">
+                <p className="text-green-800 dark:text-green-200">Grid Item 2</p>
+              </div>
+              <div className="p-4 bg-purple-50 rounded-lg text-center dark:bg-purple-900/20">
+                <p className="text-purple-800 dark:text-purple-200">Grid Item 3</p>
+              </div>
+            </Grid>
+          </div>
+
+          <div>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Container Sizes</h3>
+            <div className="space-y-4">
+              <Container size="sm" className="bg-gray-100 p-4 rounded-lg dark:bg-gray-800">
+                <p className="text-center text-gray-700 dark:text-gray-300">Small Container (max-w-2xl)</p>
+              </Container>
+              <Container size="lg" className="bg-blue-100 p-4 rounded-lg dark:bg-blue-900/20">
+                <p className="text-center text-blue-800 dark:text-blue-200">Large Container (max-w-6xl)</p>
+              </Container>
             </div>
           </div>
-        )}
-      </section>
+        </div>
+      </Section>
     </div>
   );
 };

@@ -12,6 +12,15 @@ import {
   BookOpenIcon
 } from '@heroicons/react/24/outline';
 import { Link } from 'react-router-dom';
+import {
+  Button,
+  Alert,
+  Badge,
+  Chart,
+  Table,
+  Grid,
+  Section
+} from '../components';
 
 export const WelcomePage: React.FC = () => {
   const features = [
@@ -184,49 +193,80 @@ export const WelcomePage: React.FC = () => {
         </Card>
       </div>
 
-      {/* Getting Started */}
-      <Card>
-        <CardHeader title="Getting Started" />
-        <CardBody>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-3 flex items-center">
-                <RocketLaunchIcon className="h-5 w-5 text-primary-600 mr-2" />
-                Quick Start Guide
-              </h3>
-              <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-300">
-                <li>• Explore the dashboard navigation</li>
-                <li>• Check out the analytics section</li>
-                <li>• Manage users and permissions</li>
-                <li>• Generate your first report</li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-3 flex items-center">
-                <BookOpenIcon className="h-5 w-5 text-primary-600 mr-2" />
-                Resources
-              </h3>
-              <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-300">
-                <li>• <Link to="/docs" className="text-primary-600 hover:text-primary-700">Complete Documentation</Link></li>
-                <li>• <Link to="/components" className="text-primary-600 hover:text-primary-700">UI Components Guide</Link></li>
-                <li>• <Link to="/logs" className="text-primary-600 hover:text-primary-700">System Logs</Link></li>
-                <li>• <Link to="/settings" className="text-primary-600 hover:text-primary-700">Settings & Preferences</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-3">
-                📚 Resources
-              </h3>
-              <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-300">
-                <li>• <Link to="/docs" className="text-primary-600 hover:text-primary-700">Complete Documentation</Link></li>
-                <li>• <Link to="/components" className="text-primary-600 hover:text-primary-700">UI Components Guide</Link></li>
-                <li>• <Link to="/logs" className="text-primary-600 hover:text-primary-700">System Logs</Link></li>
-                <li>• <Link to="/settings" className="text-primary-600 hover:text-primary-700">Settings & Preferences</Link></li>
-              </ul>
-            </div>
-          </div>
-        </CardBody>
-      </Card>
+      {/* Component Showcase */}
+      <Section title="Component Showcase" description="See our reusable components in action">
+        <div className="space-y-8">
+          <Grid cols={3} gap="md">
+            <Card>
+              <CardBody>
+                <div className="space-y-4">
+                  <div>
+                    <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-2">Buttons</h4>
+                    <div className="flex gap-2">
+                      <Button size="sm">Small</Button>
+                      <Button>Default</Button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-2">Badges</h4>
+                    <div className="flex gap-2">
+                      <Badge variant="success">Active</Badge>
+                      <Badge variant="warning">Pending</Badge>
+                      <Badge variant="danger">12</Badge>
+                    </div>
+                  </div>
+                </div>
+              </CardBody>
+            </Card>
+
+            <Card>
+              <CardBody>
+                <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Alerts</h4>
+                <Alert type="success" message="Operation completed successfully!" />
+              </CardBody>
+            </Card>
+
+            <Card>
+              <CardBody>
+                <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Chart Preview</h4>
+                <Chart
+                  type="bar"
+                  data={[
+                    { name: 'Jan', value: 400 },
+                    { name: 'Feb', value: 300 },
+                    { name: 'Mar', value: 200 },
+                  ]}
+                  dataKey="value"
+                  height={120}
+                />
+              </CardBody>
+            </Card>
+          </Grid>
+
+          <Card>
+            <CardHeader title="Data Table Example" />
+            <CardBody className="p-0">
+              <Table
+                data={[
+                  { name: 'John Admin', role: 'Administrator', status: 'Active' },
+                  { name: 'Jane Editor', role: 'Editor', status: 'Active' },
+                  { name: 'Bob User', role: 'User', status: 'Inactive' },
+                ]}
+                columns={[
+                  { key: 'name', header: 'Name' },
+                  { key: 'role', header: 'Role' },
+                  { key: 'status', header: 'Status', render: (value: any) => (
+                    <Badge variant={value === 'Active' ? 'success' : 'secondary'}>
+                      {value}
+                    </Badge>
+                  )}
+                ]}
+              />
+            </CardBody>
+          </Card>
+        </div>
+      </Section>
     </div>
   );
 };

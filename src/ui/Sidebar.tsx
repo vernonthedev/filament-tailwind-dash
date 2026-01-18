@@ -25,6 +25,7 @@ import {
   SparklesIcon as WelcomeIcon,
   BookOpenIcon,
 } from '@heroicons/react/24/outline';
+import { Badge } from '../components/ui/Badge';
 
 const navItems = [
   { label: 'Welcome', icon: WelcomeIcon, path: '/welcome', badge: null, children: null },
@@ -150,9 +151,9 @@ export const Sidebar: React.FC = () => {
                       <>
                         <span className="flex-1">{item.label}</span>
                         {item.badge && (
-                          <span className="inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white bg-red-500 rounded-full">
+                          <Badge variant="danger" size="sm" className="ml-2">
                             {item.badge}
-                          </span>
+                          </Badge>
                         )}
                         <ChevronDownIcon className={`h-4 w-4 transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
                       </>
@@ -174,9 +175,9 @@ export const Sidebar: React.FC = () => {
                       <>
                         <span className="flex-1">{item.label}</span>
                         {item.badge && (
-                          <span className="inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white bg-red-500 rounded-full">
+                          <Badge variant="danger" size="sm" className="ml-2">
                             {item.badge}
-                          </span>
+                          </Badge>
                         )}
                       </>
                     )}
@@ -186,7 +187,7 @@ export const Sidebar: React.FC = () => {
                 {isCollapsed && (
                   <div className="absolute left-full ml-3 top-1/2 px-2 py-1 bg-gray-900 text-white text-sm rounded opacity-0 group-hover:opacity-100 transition-opacity duration-150 pointer-events-none whitespace-nowrap z-[9999] transform -translate-y-1/2">
                     {item.label}
-                    {item.badge && <span className="ml-1 text-xs bg-red-500 px-1 py-0.5 rounded-full">{item.badge}</span>}
+                    {item.badge && <Badge variant="danger" size="sm" className="ml-1">{item.badge}</Badge>}
                   </div>
                 )}
               </div>
