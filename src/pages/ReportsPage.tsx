@@ -106,20 +106,20 @@ export const ReportsPage: React.FC = () => {
         <CardHeader title="Recent Reports" description="Previously generated reports" />
         <CardBody className="p-0">
           <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700">
-            <table className="w-full text-sm text-left">
-              <thead className="bg-gray-50 text-xs font-semibold uppercase text-gray-700 dark:bg-gray-800 dark:text-gray-300">
+            <table className="w-full text-base text-left">
+              <thead className="bg-gray-50 text-base font-medium text-gray-900 dark:bg-gray-800 dark:text-gray-100">
                 <tr>
-                  <th className="px-6 py-3">Report Title</th>
-                  <th className="px-6 py-3">Last Generated</th>
-                  <th className="px-6 py-3">Size</th>
-                  <th className="px-6 py-3">Status</th>
-                  <th className="px-6 py-3 text-right">Actions</th>
+                  <th className="px-6 py-4">Report Title</th>
+                  <th className="px-6 py-4">Last Generated</th>
+                  <th className="px-6 py-4">Size</th>
+                  <th className="px-6 py-4">Status</th>
+                  <th className="px-6 py-4 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
                 {reports.map((report, index) => (
                   <tr key={index} className="hover:bg-gray-50 dark:hover:bg-gray-800/50">
-                    <td className="px-6 py-4">
+                    <td className="px-6 py-5">
                       <div>
                         <div className="font-medium text-gray-900 dark:text-white">
                           {report.title}
@@ -129,18 +129,18 @@ export const ReportsPage: React.FC = () => {
                         </div>
                       </div>
                     </td>
-                    <td className="px-6 py-4 text-gray-500 dark:text-gray-400">
+                    <td className="px-6 py-5 text-gray-600 dark:text-gray-300">
                       <div className="flex items-center">
                         <ClockIcon className="mr-2 h-4 w-4" />
                         {report.lastGenerated}
                       </div>
                     </td>
-                    <td className="px-6 py-4 text-gray-500 dark:text-gray-400">
+                    <td className="px-6 py-5 text-gray-600 dark:text-gray-300">
                       {report.size}
                     </td>
-                    <td className="px-6 py-4">
+                    <td className="px-6 py-5">
                       <span
-                        className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                        className={`inline-flex items-center rounded-full px-3 py-1 text-sm font-medium ${
                           report.status === 'Ready'
                             ? 'bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-400'
                             : 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/50 dark:text-yellow-400'

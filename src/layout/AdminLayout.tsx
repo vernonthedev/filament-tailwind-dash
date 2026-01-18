@@ -16,7 +16,7 @@ export const AdminLayout: React.FC = () => {
 
         {/* Page wrapper */}
         <div className="flex-1">
-          <main className="space-y-6 p-6">
+          <main className="mx-auto max-w-7xl space-y-8 px-6 py-8">
             <Outlet />
           </main>
         </div>

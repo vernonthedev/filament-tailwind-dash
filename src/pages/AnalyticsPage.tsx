@@ -89,13 +89,13 @@ export const AnalyticsPage: React.FC = () => {
         <CardHeader title="Recent Activity" description="Latest user interactions and events" />
         <CardBody className="p-0">
           <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700">
-            <table className="w-full text-sm text-left">
-              <thead className="bg-gray-50 text-xs font-semibold uppercase text-gray-700 dark:bg-gray-800 dark:text-gray-300">
+            <table className="w-full text-base text-left">
+              <thead className="bg-gray-50 text-base font-medium text-gray-900 dark:bg-gray-800 dark:text-gray-100">
                 <tr>
-                  <th className="px-6 py-3">Event</th>
-                  <th className="px-6 py-3">User</th>
-                  <th className="px-6 py-3">Timestamp</th>
-                  <th className="px-6 py-3 text-right">Details</th>
+                  <th className="px-6 py-4">Event</th>
+                  <th className="px-6 py-4">User</th>
+                  <th className="px-6 py-4">Timestamp</th>
+                  <th className="px-6 py-4 text-right">Details</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
@@ -107,16 +107,16 @@ export const AnalyticsPage: React.FC = () => {
                   { event: 'Support Ticket', user: 'charlie.brown@example.com', timestamp: '2026-01-18 10:08', details: 'Technical issue' },
                 ].map((activity, index) => (
                   <tr key={index} className="hover:bg-gray-50 dark:hover:bg-gray-800/50">
-                    <td className="px-6 py-4 font-medium text-gray-900 dark:text-white">
+                    <td className="px-6 py-5 font-medium text-gray-900 dark:text-white">
                       {activity.event}
                     </td>
-                    <td className="px-6 py-4 text-gray-500 dark:text-gray-400">
+                    <td className="px-6 py-5 text-gray-600 dark:text-gray-300">
                       {activity.user}
                     </td>
-                    <td className="px-6 py-4 text-gray-500 dark:text-gray-400">
+                    <td className="px-6 py-5 text-gray-600 dark:text-gray-300">
                       {activity.timestamp}
                     </td>
-                    <td className="px-6 py-4 text-right text-gray-500 dark:text-gray-400">
+                    <td className="px-6 py-5 text-right text-gray-600 dark:text-gray-300">
                       {activity.details}
                     </td>
                   </tr>
