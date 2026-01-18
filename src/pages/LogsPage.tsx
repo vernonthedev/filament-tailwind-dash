@@ -1,14 +1,29 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Card, CardBody, CardHeader } from '../ui/Card';
+import { Pagination } from '../ui/Pagination';
 
 export const LogsPage: React.FC = () => {
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
+
   const logs = [
     { id: 1, timestamp: '2026-01-18 14:30:25', level: 'INFO', message: 'User login successful', user: 'john@example.com' },
     { id: 2, timestamp: '2026-01-18 14:28:15', level: 'WARN', message: 'Failed login attempt', user: 'unknown' },
     { id: 3, timestamp: '2026-01-18 14:25:42', level: 'ERROR', message: 'Database connection timeout', user: 'system' },
     { id: 4, timestamp: '2026-01-18 14:20:10', level: 'INFO', message: 'User profile updated', user: 'jane@example.com' },
     { id: 5, timestamp: '2026-01-18 14:15:33', level: 'DEBUG', message: 'Cache cleared', user: 'system' },
+    { id: 6, timestamp: '2026-01-18 14:10:45', level: 'INFO', message: 'User logout', user: 'bob@example.com' },
+    { id: 7, timestamp: '2026-01-18 14:05:22', level: 'WARN', message: 'High memory usage', user: 'system' },
+    { id: 8, timestamp: '2026-01-18 14:00:18', level: 'INFO', message: 'Backup completed', user: 'system' },
+    { id: 9, timestamp: '2026-01-18 13:55:30', level: 'ERROR', message: 'API rate limit exceeded', user: 'api' },
+    { id: 10, timestamp: '2026-01-18 13:50:12', level: 'INFO', message: 'New user registered', user: 'alice@example.com' },
   ];
+
+  const totalPages = Math.ceil(logs.length / itemsPerPage);
+  const paginatedLogs = logs.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
 
   return (
     <>
@@ -36,7 +51,7 @@ export const LogsPage: React.FC = () => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
-                {logs.map((log) => (
+                {paginatedLogs.map((log) => (
                   <tr key={log.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/50">
                     <td className="px-6 py-5 text-gray-600 dark:text-gray-300">
                       {log.timestamp}
@@ -63,6 +78,11 @@ export const LogsPage: React.FC = () => {
                 ))}
               </tbody>
             </table>
+            <Pagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={setCurrentPage}
+            />
           </div>
         </CardBody>
       </Card>

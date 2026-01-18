@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Card, CardBody } from '../ui/Card';
+import { Pagination } from '../ui/Pagination';
 import { PencilIcon, TrashIcon, PlusIcon, MagnifyingGlassIcon, ChevronDownIcon } from '@heroicons/react/24/outline';
 
 const users = [
@@ -25,8 +26,14 @@ export const UsersPage: React.FC = () => {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [selectedUser, setSelectedUser] = useState<User | null>(null);
   const [userList, setUserList] = useState<User[]>(users);
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
 
-
+  const totalPages = Math.ceil(userList.length / itemsPerPage);
+  const paginatedUsers = userList.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
 
   const handleDelete = () => {
     if (selectedUser) {
@@ -107,7 +114,7 @@ export const UsersPage: React.FC = () => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
-                {userList.map((user) => (
+                {paginatedUsers.map((user) => (
                   <tr key={user.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/50">
                     <td className="px-6 py-5 font-medium text-gray-900 dark:text-white">
                       {user.name}
@@ -157,6 +164,11 @@ export const UsersPage: React.FC = () => {
                 ))}
               </tbody>
             </table>
+            <Pagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={setCurrentPage}
+            />
           </div>
         </CardBody>
       </Card>

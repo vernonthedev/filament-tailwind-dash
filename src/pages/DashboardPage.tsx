@@ -1,10 +1,66 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { StatWidget } from '../ui/StatWidget';
 import { Card, CardBody, CardHeader } from '../ui/Card';
+import { Pagination } from '../ui/Pagination';
 import { Chart } from '../ui/Chart';
 import { ChartBarSquareIcon, CurrencyDollarIcon, UserIcon, UsersIcon } from '@heroicons/react/24/outline';
 
 export const DashboardPage: React.FC = () => {
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
+
+  const recentUsers = [
+    {
+      name: 'Alice Johnson',
+      email: 'alice@example.com',
+      role: 'Admin',
+      date: '2026‑01‑15',
+      status: 'Active',
+    },
+    {
+      name: 'Bob Smith',
+      email: 'bob@example.com',
+      role: 'Editor',
+      date: '2026‑01‑14',
+      status: 'Active',
+    },
+    {
+      name: 'Carol Chen',
+      email: 'carol@example.com',
+      role: 'User',
+      date: '2026‑01‑13',
+      status: 'Invited',
+    },
+    // Add more for demo
+    {
+      name: 'David Wilson',
+      email: 'david@example.com',
+      role: 'User',
+      date: '2026‑01‑12',
+      status: 'Active',
+    },
+    {
+      name: 'Eve Davis',
+      email: 'eve@example.com',
+      role: 'Editor',
+      date: '2026‑01‑11',
+      status: 'Inactive',
+    },
+    {
+      name: 'Frank Miller',
+      email: 'frank@example.com',
+      role: 'User',
+      date: '2026‑01‑10',
+      status: 'Active',
+    },
+  ];
+
+  const totalPages = Math.ceil(recentUsers.length / itemsPerPage);
+  const paginatedUsers = recentUsers.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
+
   return (
     <>
       <header className="mb-6">
@@ -109,29 +165,7 @@ export const DashboardPage: React.FC = () => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
-                {[
-                  {
-                    name: 'Alice Johnson',
-                    email: 'alice@example.com',
-                    role: 'Admin',
-                    date: '2026‑01‑15',
-                    status: 'Active',
-                  },
-                  {
-                    name: 'Bob Smith',
-                    email: 'bob@example.com',
-                    role: 'Editor',
-                    date: '2026‑01‑14',
-                    status: 'Active',
-                  },
-                  {
-                    name: 'Carol Chen',
-                    email: 'carol@example.com',
-                    role: 'User',
-                    date: '2026‑01‑13',
-                    status: 'Invited',
-                  },
-                ].map((user) => (
+                {paginatedUsers.map((user) => (
                   <tr key={user.email} className="hover:bg-gray-50 dark:hover:bg-gray-800/50">
                     <td className="px-6 py-5 font-medium text-gray-900 dark:text-white">
                       {user.name}
@@ -160,6 +194,11 @@ export const DashboardPage: React.FC = () => {
                 ))}
               </tbody>
             </table>
+            <Pagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={setCurrentPage}
+            />
           </div>
           </CardBody>
         </Card>

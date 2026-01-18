@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Card, CardBody, CardHeader } from '../ui/Card';
+import { Pagination } from '../ui/Pagination';
 import { StatWidget } from '../ui/StatWidget';
 import { Chart } from '../ui/Chart';
 import {
@@ -15,6 +16,26 @@ import {
 } from '@heroicons/react/24/outline';
 
 export const ComponentsPage: React.FC = () => {
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
+
+  const tableData = [
+    { name: 'John Doe', status: 'Active', role: 'Admin' },
+    { name: 'Jane Smith', status: 'Inactive', role: 'User' },
+    { name: 'Bob Johnson', status: 'Active', role: 'Editor' },
+    { name: 'Alice Brown', status: 'Active', role: 'User' },
+    { name: 'Charlie Wilson', status: 'Inactive', role: 'User' },
+    { name: 'Diana Prince', status: 'Active', role: 'Admin' },
+    { name: 'Eve Davis', status: 'Active', role: 'Editor' },
+    { name: 'Frank Miller', status: 'Inactive', role: 'User' },
+  ];
+
+  const totalPages = Math.ceil(tableData.length / itemsPerPage);
+  const paginatedData = tableData.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
+
   return (
     <div className="space-y-8">
       <header className="mb-6">
@@ -251,26 +272,28 @@ export const ComponentsPage: React.FC = () => {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
-                      <tr className="hover:bg-gray-50 dark:hover:bg-gray-800/50">
-                        <td className="px-6 py-5 font-medium text-gray-900 dark:text-white">John Doe</td>
-                        <td className="px-6 py-5">
-                          <span className="inline-flex items-center rounded-full bg-green-100 px-3 py-1 text-sm font-medium text-green-800 dark:bg-green-900/50 dark:text-green-400">
-                            Active
-                          </span>
-                        </td>
-                        <td className="px-6 py-5 text-gray-600 dark:text-gray-300">Admin</td>
-                      </tr>
-                      <tr className="hover:bg-gray-50 dark:hover:bg-gray-800/50">
-                        <td className="px-6 py-5 font-medium text-gray-900 dark:text-white">Jane Smith</td>
-                        <td className="px-6 py-5">
-                          <span className="inline-flex items-center rounded-full bg-yellow-100 px-3 py-1 text-sm font-medium text-yellow-800 dark:bg-yellow-900/50 dark:text-yellow-400">
-                            Pending
-                          </span>
-                        </td>
-                        <td className="px-6 py-5 text-gray-600 dark:text-gray-300">User</td>
-                      </tr>
+                      {paginatedData.map((item, index) => (
+                        <tr key={index} className="hover:bg-gray-50 dark:hover:bg-gray-800/50">
+                          <td className="px-6 py-5 font-medium text-gray-900 dark:text-white">{item.name}</td>
+                          <td className="px-6 py-5">
+                            <span className={`inline-flex items-center rounded-full px-3 py-1 text-sm font-medium ${
+                              item.status === 'Active'
+                                ? 'bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-400'
+                                : 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/50 dark:text-yellow-400'
+                            }`}>
+                              {item.status}
+                            </span>
+                          </td>
+                          <td className="px-6 py-5 text-gray-600 dark:text-gray-300">{item.role}</td>
+                        </tr>
+                      ))}
                     </tbody>
                   </table>
+                  <Pagination
+                    currentPage={currentPage}
+                    totalPages={totalPages}
+                    onPageChange={setCurrentPage}
+                  />
                 </div>
               </div>
             </div>

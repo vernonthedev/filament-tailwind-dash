@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
 import { Card, CardBody, CardHeader } from '../ui/Card';
+import { Pagination } from '../ui/Pagination';
 import { StatWidget } from '../ui/StatWidget';
 import { Chart } from '../ui/Chart';
 import { DocumentChartBarIcon, CalendarIcon, ArrowDownTrayIcon, EyeIcon, ClockIcon, ChevronDownIcon } from '@heroicons/react/24/outline';
 
 export const ReportsPage: React.FC = () => {
   const [selectedPeriod, setSelectedPeriod] = useState('last-30-days');
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
 
   const reports = [
     {
@@ -37,6 +40,12 @@ export const ReportsPage: React.FC = () => {
       status: 'Ready',
     },
   ];
+
+  const totalPages = Math.ceil(reports.length / itemsPerPage);
+  const paginatedReports = reports.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
 
   return (
     <div className="space-y-6">
@@ -133,7 +142,7 @@ export const ReportsPage: React.FC = () => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
-                {reports.map((report, index) => (
+                {paginatedReports.map((report, index) => (
                   <tr key={index} className="hover:bg-gray-50 dark:hover:bg-gray-800/50">
                     <td className="px-6 py-5">
                       <div>
@@ -181,6 +190,11 @@ export const ReportsPage: React.FC = () => {
                 ))}
               </tbody>
             </table>
+            <Pagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={setCurrentPage}
+            />
           </div>
         </CardBody>
       </Card>

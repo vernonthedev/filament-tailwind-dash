@@ -1,10 +1,36 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Card, CardBody, CardHeader } from '../ui/Card';
+import { Pagination } from '../ui/Pagination';
 import { StatWidget } from '../ui/StatWidget';
 import { Chart } from '../ui/Chart';
 import { ChartBarSquareIcon, CurrencyDollarIcon, UserIcon, UsersIcon, ArrowTrendingUpIcon, ArrowTrendingDownIcon } from '@heroicons/react/24/outline';
 
 export const AnalyticsPage: React.FC = () => {
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
+
+  const activityData = [
+    { event: 'User Registration', user: 'john.doe@example.com', timestamp: '2026-01-18 14:32', details: 'New user signup' },
+    { event: 'Purchase Completed', user: 'jane.smith@example.com', timestamp: '2026-01-18 13:45', details: '$299.00 order' },
+    { event: 'Login', user: 'bob.wilson@example.com', timestamp: '2026-01-18 12:22', details: 'Successful login' },
+    { event: 'Profile Update', user: 'alice.johnson@example.com', timestamp: '2026-01-18 11:15', details: 'Changed password' },
+    { event: 'Support Ticket', user: 'charlie.brown@example.com', timestamp: '2026-01-18 10:08', details: 'Technical issue' },
+    // Add more data for pagination demo
+    { event: 'User Registration', user: 'diana.prince@example.com', timestamp: '2026-01-18 09:30', details: 'New user signup' },
+    { event: 'Purchase Completed', user: 'bruce.wayne@example.com', timestamp: '2026-01-18 08:45', details: '$199.00 order' },
+    { event: 'Login', user: 'clark.kent@example.com', timestamp: '2026-01-18 07:22', details: 'Successful login' },
+    { event: 'Profile Update', user: 'lois.lane@example.com', timestamp: '2026-01-18 06:15', details: 'Changed avatar' },
+    { event: 'Support Ticket', user: 'peter.parker@example.com', timestamp: '2026-01-18 05:08', details: 'Bug report' },
+    { event: 'User Registration', user: 'tony.stark@example.com', timestamp: '2026-01-17 14:32', details: 'New user signup' },
+    { event: 'Purchase Completed', user: 'natasha.romanoff@example.com', timestamp: '2026-01-17 13:45', details: '$399.00 order' },
+  ];
+
+  const totalPages = Math.ceil(activityData.length / itemsPerPage);
+  const paginatedActivities = activityData.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
+
   return (
     <div className="space-y-6">
       <header>
@@ -248,13 +274,7 @@ export const AnalyticsPage: React.FC = () => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
-                {[
-                  { event: 'User Registration', user: 'john.doe@example.com', timestamp: '2026-01-18 14:32', details: 'New user signup' },
-                  { event: 'Purchase Completed', user: 'jane.smith@example.com', timestamp: '2026-01-18 13:45', details: '$299.00 order' },
-                  { event: 'Login', user: 'bob.wilson@example.com', timestamp: '2026-01-18 12:22', details: 'Successful login' },
-                  { event: 'Profile Update', user: 'alice.johnson@example.com', timestamp: '2026-01-18 11:15', details: 'Changed password' },
-                  { event: 'Support Ticket', user: 'charlie.brown@example.com', timestamp: '2026-01-18 10:08', details: 'Technical issue' },
-                ].map((activity, index) => (
+                {paginatedActivities.map((activity, index) => (
                   <tr key={index} className="hover:bg-gray-50 dark:hover:bg-gray-800/50">
                     <td className="px-6 py-5 font-medium text-gray-900 dark:text-white">
                       {activity.event}
@@ -272,6 +292,11 @@ export const AnalyticsPage: React.FC = () => {
                 ))}
               </tbody>
             </table>
+            <Pagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={setCurrentPage}
+            />
           </div>
         </CardBody>
       </Card>
