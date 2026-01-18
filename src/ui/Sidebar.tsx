@@ -8,6 +8,7 @@ import {
   UsersIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
+  ChevronDownIcon,
   CubeIcon,
   DocumentTextIcon,
   LockClosedIcon,
@@ -15,25 +16,67 @@ import {
   UserPlusIcon,
   ExclamationTriangleIcon,
   BellIcon,
+  UserGroupIcon,
+  DocumentPlusIcon,
+  ChartPieIcon,
+  TableCellsIcon,
+  ShieldCheckIcon,
+  AdjustmentsHorizontalIcon,
 } from '@heroicons/react/24/outline';
 
 const navItems = [
-  { label: 'Dashboard', icon: HomeIcon, path: '/' },
-  { label: 'Users', icon: UsersIcon, path: '/users' },
-  { label: 'Reports', icon: DocumentChartBarIcon, path: '/reports' },
-  { label: 'Analytics', icon: ChartBarSquareIcon, path: '/analytics' },
-  { label: 'Components', icon: CubeIcon, path: '/components' },
-  { label: 'Logs', icon: DocumentTextIcon, path: '/logs' },
-  { label: 'Notifications', icon: BellIcon, path: '/notifications' },
-  { label: 'Sign In Template', icon: ArrowRightOnRectangleIcon, path: '/signin-template' },
-  { label: 'Sign Up Template', icon: UserPlusIcon, path: '/signup-template' },
-  { label: 'Forgot Password Template', icon: LockClosedIcon, path: '/forgot-password-template' },
-  { label: '404 Template', icon: ExclamationTriangleIcon, path: '/404-template' },
-  { label: 'Settings', icon: Cog6ToothIcon, path: '/settings' },
+  { label: 'Dashboard', icon: HomeIcon, path: '/', badge: null, children: null },
+  {
+    label: 'Users',
+    icon: UsersIcon,
+    path: '/users',
+    badge: null,
+    children: [
+      { label: 'All Users', path: '/users', icon: UsersIcon },
+      { label: 'Create User', path: '/users/create', icon: UserPlusIcon },
+      { label: 'User Roles', path: '/users/roles', icon: UserGroupIcon },
+    ]
+  },
+  {
+    label: 'Reports',
+    icon: DocumentChartBarIcon,
+    path: '/reports',
+    badge: null,
+    children: [
+      { label: 'All Reports', path: '/reports', icon: DocumentChartBarIcon },
+      { label: 'Generate Report', path: '/reports/generate', icon: DocumentPlusIcon },
+    ]
+  },
+  {
+    label: 'Analytics',
+    icon: ChartBarSquareIcon,
+    path: '/analytics',
+    badge: null,
+    children: [
+      { label: 'Overview', path: '/analytics', icon: ChartBarSquareIcon },
+      { label: 'Traffic Analysis', path: '/analytics/traffic', icon: ChartPieIcon },
+      { label: 'User Behavior', path: '/analytics/behavior', icon: AdjustmentsHorizontalIcon },
+    ]
+  },
+  {
+    label: 'Components',
+    icon: CubeIcon,
+    path: '/components',
+    badge: null,
+    children: [
+      { label: 'UI Elements', path: '/components', icon: CubeIcon },
+      { label: 'Forms', path: '/components/forms', icon: DocumentTextIcon },
+      { label: 'Tables', path: '/components/tables', icon: TableCellsIcon },
+    ]
+  },
+  { label: 'Logs', icon: DocumentTextIcon, path: '/logs', badge: '12', children: null },
+  { label: 'Notifications', icon: BellIcon, path: '/notifications', badge: '3', children: null },
+  { label: 'Settings', icon: Cog6ToothIcon, path: '/settings', badge: null, children: null },
 ];
 
 export const Sidebar: React.FC = () => {
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const [expandedItems, setExpandedItems] = useState<Set<string>>(new Set(['Users', 'Reports', 'Analytics', 'Components']));
   return (
     <aside
       className={`
@@ -73,24 +116,98 @@ export const Sidebar: React.FC = () => {
       <nav className="flex-1 space-y-1 overflow-visible p-2 text-sm">
         {navItems.map((item) => {
           const Icon = item.icon;
+          const isExpanded = expandedItems.has(item.label);
+          const hasChildren = item.children && item.children.length > 0;
+
           return (
-            <div key={item.label} className="relative group">
-              <NavLink
-                to={item.path}
-                className={({ isActive }) => [
-                  `flex w-full items-center ${isCollapsed ? 'justify-center px-2' : 'gap-3 px-3'} rounded-lg py-2 text-left text-sm font-medium transition-colors`,
-                  isActive
-                    ? 'bg-primary-50 text-primary-600 dark:bg-primary-900/50 dark:text-primary-400'
-                    : 'text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700',
-                ].join(' ')}
-                title={isCollapsed ? item.label : undefined}
-              >
-                <Icon className={`h-6 w-6 ${isCollapsed ? '' : ''}`} />
-                {!isCollapsed && <span>{item.label}</span>}
-              </NavLink>
-              {isCollapsed && (
-                <div className="absolute left-full ml-3 top-1/2 px-2 py-1 bg-gray-900 text-white text-sm rounded opacity-0 group-hover:opacity-100 transition-opacity duration-150 pointer-events-none whitespace-nowrap z-[9999] transform -translate-y-1/2">
-                  {item.label}
+            <div key={item.label}>
+              {/* Parent Item */}
+              <div className="relative group">
+                {hasChildren ? (
+                  <button
+                    onClick={() => {
+                      const newExpanded = new Set(expandedItems);
+                      if (isExpanded) {
+                        newExpanded.delete(item.label);
+                      } else {
+                        newExpanded.add(item.label);
+                      }
+                      setExpandedItems(newExpanded);
+                    }}
+                    className={`flex w-full items-center ${isCollapsed ? 'justify-center px-2' : 'gap-3 px-3'} rounded-lg py-2 text-left text-sm font-medium transition-colors ${
+                      isExpanded
+                        ? 'bg-primary-50 text-primary-600 dark:bg-primary-900/50 dark:text-primary-400'
+                        : 'text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700'
+                    }`}
+                    title={isCollapsed ? item.label : undefined}
+                  >
+                    <Icon className="h-6 w-6" />
+                    {!isCollapsed && (
+                      <>
+                        <span className="flex-1">{item.label}</span>
+                        {item.badge && (
+                          <span className="inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white bg-red-500 rounded-full">
+                            {item.badge}
+                          </span>
+                        )}
+                        <ChevronDownIcon className={`h-4 w-4 transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
+                      </>
+                    )}
+                  </button>
+                ) : (
+                  <NavLink
+                    to={item.path}
+                    className={({ isActive }) => [
+                      `flex w-full items-center ${isCollapsed ? 'justify-center px-2' : 'gap-3 px-3'} rounded-lg py-2 text-left text-sm font-medium transition-colors`,
+                      isActive
+                        ? 'bg-primary-50 text-primary-600 dark:bg-primary-900/50 dark:text-primary-400'
+                        : 'text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700',
+                    ].join(' ')}
+                    title={isCollapsed ? item.label : undefined}
+                  >
+                    <Icon className="h-6 w-6" />
+                    {!isCollapsed && (
+                      <>
+                        <span className="flex-1">{item.label}</span>
+                        {item.badge && (
+                          <span className="inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white bg-red-500 rounded-full">
+                            {item.badge}
+                          </span>
+                        )}
+                      </>
+                    )}
+                  </NavLink>
+                )}
+
+                {isCollapsed && (
+                  <div className="absolute left-full ml-3 top-1/2 px-2 py-1 bg-gray-900 text-white text-sm rounded opacity-0 group-hover:opacity-100 transition-opacity duration-150 pointer-events-none whitespace-nowrap z-[9999] transform -translate-y-1/2">
+                    {item.label}
+                    {item.badge && <span className="ml-1 text-xs bg-red-500 px-1 py-0.5 rounded-full">{item.badge}</span>}
+                  </div>
+                )}
+              </div>
+
+              {/* Child Items */}
+              {hasChildren && isExpanded && !isCollapsed && (
+                <div className="ml-6 mt-1 space-y-1">
+                  {item.children.map((child) => {
+                    const ChildIcon = child.icon;
+                    return (
+                      <NavLink
+                        key={child.path}
+                        to={child.path}
+                        className={({ isActive }) => [
+                          'flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-colors',
+                          isActive
+                            ? 'bg-primary-50 text-primary-600 dark:bg-primary-900/50 dark:text-primary-400'
+                            : 'text-gray-500 hover:bg-gray-100 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-300',
+                        ].join(' ')}
+                      >
+                        <ChildIcon className="h-4 w-4" />
+                        <span>{child.label}</span>
+                      </NavLink>
+                    );
+                  })}
                 </div>
               )}
             </div>
