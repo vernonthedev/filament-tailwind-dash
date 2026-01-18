@@ -1,13 +1,215 @@
-import React from 'react';
-import { Card, CardBody } from '../ui/Card';
+import React, { useState } from 'react';
+import { Card, CardBody, CardHeader } from '../ui/Card';
+import { StatWidget } from '../ui/StatWidget';
+import { DocumentChartBarIcon, CalendarIcon, ArrowDownTrayIcon, EyeIcon, ClockIcon } from '@heroicons/react/24/outline';
 
 export const ReportsPage: React.FC = () => {
+  const [selectedPeriod, setSelectedPeriod] = useState('last-30-days');
+
+  const reports = [
+    {
+      title: 'User Activity Report',
+      description: 'Detailed analysis of user engagement and behavior patterns',
+      lastGenerated: '2026-01-18 09:00 AM',
+      size: '2.4 MB',
+      status: 'Ready',
+    },
+    {
+      title: 'Revenue Report',
+      description: 'Financial performance and transaction analysis',
+      lastGenerated: '2026-01-17 06:00 PM',
+      size: '1.8 MB',
+      status: 'Ready',
+    },
+    {
+      title: 'System Performance Report',
+      description: 'Server metrics, response times, and uptime statistics',
+      lastGenerated: '2026-01-18 12:00 AM',
+      size: '3.1 MB',
+      status: 'Processing',
+    },
+    {
+      title: 'Security Audit Report',
+      description: 'Security events, failed login attempts, and compliance metrics',
+      lastGenerated: '2026-01-15 08:00 AM',
+      size: '956 KB',
+      status: 'Ready',
+    },
+  ];
+
   return (
-    <div>
-      <h1 className="text-lg font-semibold text-slate-900 dark:text-slate-50">Reports</h1>
-      <Card className="mt-4">
+    <div className="space-y-6">
+      <header>
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+          Reports
+        </h1>
+        <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+          Generate and download detailed reports for your application data.
+        </p>
+      </header>
+
+      {/* Report Generation Controls */}
+      <Card>
+        <CardHeader title="Generate New Report" />
         <CardBody>
-          <p>This is the reports page. Content coming soon!</p>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                Report Type
+              </label>
+              <select className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white">
+                <option>User Activity</option>
+                <option>Revenue</option>
+                <option>System Performance</option>
+                <option>Security Audit</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                Time Period
+              </label>
+              <select
+                value={selectedPeriod}
+                onChange={(e) => setSelectedPeriod(e.target.value)}
+                className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+              >
+                <option value="last-7-days">Last 7 days</option>
+                <option value="last-30-days">Last 30 days</option>
+                <option value="last-90-days">Last 90 days</option>
+                <option value="last-year">Last year</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                Format
+              </label>
+              <select className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white">
+                <option>PDF</option>
+                <option>Excel</option>
+                <option>CSV</option>
+              </select>
+            </div>
+
+            <div className="flex items-end">
+              <button className="w-full rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:bg-primary-500 dark:hover:bg-primary-400">
+                Generate Report
+              </button>
+            </div>
+          </div>
+        </CardBody>
+      </Card>
+
+      {/* Recent Reports */}
+      <Card>
+        <CardHeader title="Recent Reports" description="Previously generated reports" />
+        <CardBody className="p-0">
+          <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700">
+            <table className="w-full text-sm text-left">
+              <thead className="bg-gray-50 text-xs font-semibold uppercase text-gray-700 dark:bg-gray-800 dark:text-gray-300">
+                <tr>
+                  <th className="px-6 py-3">Report Title</th>
+                  <th className="px-6 py-3">Last Generated</th>
+                  <th className="px-6 py-3">Size</th>
+                  <th className="px-6 py-3">Status</th>
+                  <th className="px-6 py-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
+                {reports.map((report, index) => (
+                  <tr key={index} className="hover:bg-gray-50 dark:hover:bg-gray-800/50">
+                    <td className="px-6 py-4">
+                      <div>
+                        <div className="font-medium text-gray-900 dark:text-white">
+                          {report.title}
+                        </div>
+                        <div className="text-sm text-gray-500 dark:text-gray-400">
+                          {report.description}
+                        </div>
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 text-gray-500 dark:text-gray-400">
+                      <div className="flex items-center">
+                        <ClockIcon className="mr-2 h-4 w-4" />
+                        {report.lastGenerated}
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 text-gray-500 dark:text-gray-400">
+                      {report.size}
+                    </td>
+                    <td className="px-6 py-4">
+                      <span
+                        className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                          report.status === 'Ready'
+                            ? 'bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-400'
+                            : 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/50 dark:text-yellow-400'
+                        }`}
+                      >
+                        {report.status}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 text-right">
+                      <div className="flex justify-end space-x-2">
+                        <button className="text-primary-600 hover:text-primary-500 dark:text-primary-500 dark:hover:text-primary-400">
+                          <EyeIcon className="h-4 w-4" />
+                        </button>
+                        {report.status === 'Ready' && (
+                          <button className="text-primary-600 hover:text-primary-500 dark:text-primary-500 dark:hover:text-primary-400">
+                            <ArrowDownTrayIcon className="h-4 w-4" />
+                          </button>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </CardBody>
+      </Card>
+
+      {/* Scheduled Reports */}
+      <Card>
+        <CardHeader title="Scheduled Reports" description="Automatically generated reports" />
+        <CardBody>
+          <div className="space-y-4">
+            <div className="flex items-center justify-between p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+              <div className="flex items-center space-x-3">
+                <DocumentChartBarIcon className="h-8 w-8 text-gray-400" />
+                <div>
+                  <h4 className="font-medium text-gray-900 dark:text-white">Weekly User Activity</h4>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">Generated every Monday at 9:00 AM</p>
+                </div>
+              </div>
+              <div className="flex items-center space-x-2">
+                <span className="inline-flex items-center rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800 dark:bg-green-900/50 dark:text-green-400">
+                  Active
+                </span>
+                <button className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+                  •••
+                </button>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+              <div className="flex items-center space-x-3">
+                <CalendarIcon className="h-8 w-8 text-gray-400" />
+                <div>
+                  <h4 className="font-medium text-gray-900 dark:text-white">Monthly Revenue Report</h4>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">Generated on the 1st of each month</p>
+                </div>
+              </div>
+              <div className="flex items-center space-x-2">
+                <span className="inline-flex items-center rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800 dark:bg-green-900/50 dark:text-green-400">
+                  Active
+                </span>
+                <button className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+                  •••
+                </button>
+              </div>
+            </div>
+          </div>
         </CardBody>
       </Card>
     </div>

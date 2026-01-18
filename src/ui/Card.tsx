@@ -9,8 +9,8 @@ export const Card: React.FC<CardProps> = ({ children, className = '' }) => {
   return (
     <div
       className={`
-        rounded-xl bg-white shadow-sm ring-1 ring-gray-950/5
-        dark:bg-gray-800 dark:ring-white/10
+        rounded-xl bg-white shadow-sm ring-1 ring-gray-200
+        dark:bg-gray-800 dark:ring-gray-700
         ${className}
       `}
     >

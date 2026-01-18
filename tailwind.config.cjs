@@ -14,6 +14,9 @@ module.exports = {
             success: colors.green,
             warning: colors.amber,
         },
+        fontFamily: {
+            sans: ['DM Sans', 'sans-serif'],
+        },
     },
   },
   plugins: [

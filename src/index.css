@@ -1,5 +1,5 @@
-/* Import the Inter font */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+/* Import the DM Sans font */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -7,6 +7,6 @@
 
 @layer base {
     body {
-        @apply bg-gray-100 text-gray-900 antialiased dark:bg-gray-900 dark:text-white;
+        @apply bg-gray-50 text-gray-900 antialiased dark:bg-gray-900 dark:text-white;
     }
 }
