@@ -30,6 +30,16 @@ import { Badge, Logo } from '../components';
 const navItems = [
   { label: 'Welcome', icon: WelcomeIcon, path: '/welcome', badge: null, children: null },
   { label: 'Documentation', icon: BookOpenIcon, path: '/docs', badge: null, children: null },
+  {
+    label: 'Authentication',
+    icon: LockClosedIcon,
+    path: '/auth',
+    badge: null,
+    children: [
+      { label: 'Sign In', path: '/login', icon: ArrowRightOnRectangleIcon, badge: null },
+      { label: 'Sign Up', path: '/register', icon: UserPlusIcon, badge: null },
+    ]
+  },
   { label: 'Dashboard', icon: HomeIcon, path: '/', badge: null, children: null },
   {
     label: 'Users',
@@ -81,14 +91,14 @@ const navItems = [
 
 export const Sidebar: React.FC = () => {
   const [isCollapsed, setIsCollapsed] = useState(false);
-  const [expandedItems, setExpandedItems] = useState<Set<string>>(new Set(['Users', 'Reports', 'Analytics', 'Components']));
+  const [expandedItems, setExpandedItems] = useState<Set<string>>(new Set(['Authentication', 'Users', 'Reports', 'Analytics', 'Components']));
   return (
     <aside
       className={`
         hidden
         border-r border-gray-200 bg-white
         dark:border-gray-700 dark:bg-gray-800
-        md:flex md:flex-col transition-all duration-300 ease-in-out overflow-visible
+        md:flex md:flex-col md:sticky md:top-0 md:h-screen md:overflow-y-auto transition-all duration-300 ease-in-out overflow-visible
         ${isCollapsed ? 'md:w-20' : 'md:w-80'}
       `}
     >
