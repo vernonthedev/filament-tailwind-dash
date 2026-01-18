@@ -38,7 +38,7 @@ export const Sidebar: React.FC = () => {
         hidden
         border-r border-gray-200 bg-white
         dark:border-gray-700 dark:bg-gray-800
-        md:flex md:flex-col transition-all duration-300 ease-in-out
+        md:flex md:flex-col transition-all duration-300 ease-in-out overflow-visible
         ${isCollapsed ? 'md:w-16' : 'md:w-64'}
       `}
     >
@@ -68,24 +68,30 @@ export const Sidebar: React.FC = () => {
       </div>
 
       {/* Nav */}
-      <nav className="flex-1 space-y-1 overflow-y-auto p-2 text-sm">
+      <nav className="flex-1 space-y-1 overflow-visible p-2 text-sm">
         {navItems.map((item) => {
           const Icon = item.icon;
           return (
-            <NavLink
-              key={item.label}
-              to={item.path}
-              className={({ isActive }) => [
-                `flex w-full items-center ${isCollapsed ? 'justify-center px-2' : 'gap-3 px-3'} rounded-lg py-2 text-left text-sm font-medium transition-colors`,
-                isActive
-                  ? 'bg-primary-50 text-primary-600 dark:bg-primary-900/50 dark:text-primary-400'
-                  : 'text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700',
-              ].join(' ')}
-              title={isCollapsed ? item.label : undefined}
-            >
-              <Icon className={`h-6 w-6 ${isCollapsed ? '' : ''}`} />
-              {!isCollapsed && <span>{item.label}</span>}
-            </NavLink>
+            <div key={item.label} className="relative group">
+              <NavLink
+                to={item.path}
+                className={({ isActive }) => [
+                  `flex w-full items-center ${isCollapsed ? 'justify-center px-2' : 'gap-3 px-3'} rounded-lg py-2 text-left text-sm font-medium transition-colors`,
+                  isActive
+                    ? 'bg-primary-50 text-primary-600 dark:bg-primary-900/50 dark:text-primary-400'
+                    : 'text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700',
+                ].join(' ')}
+                title={isCollapsed ? item.label : undefined}
+              >
+                <Icon className={`h-6 w-6 ${isCollapsed ? '' : ''}`} />
+                {!isCollapsed && <span>{item.label}</span>}
+              </NavLink>
+              {isCollapsed && (
+                <div className="absolute left-full ml-3 top-1/2 px-2 py-1 bg-gray-900 text-white text-sm rounded opacity-0 group-hover:opacity-100 transition-opacity duration-150 pointer-events-none whitespace-nowrap z-[9999] transform -translate-y-1/2">
+                  {item.label}
+                </div>
+              )}
+            </div>
           );
         })}
       </nav>
